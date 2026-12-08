@@ -1,0 +1,744 @@
+Version 4.0 HI-TECH Software Intermediate Code
+"35 ../../Desktop/MPLABXProjects/Micro_oven.X/clcd.h
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/clcd.h: 35: void init_clcd(void);
+[v _init_clcd `(v ~T0 @X0 0 ef ]
+"29 ../../Desktop/MPLABXProjects/Micro_oven.X/matrix_keypad.h
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/matrix_keypad.h: 29: void init_matrix_keypad(void);
+[v _init_matrix_keypad `(v ~T0 @X0 0 ef ]
+"2965 C:/Program Files (x86)/Microchip/MPLABX/v5.35/packs/Microchip/PIC16Fxxx_DFP/1.2.33/xc8\pic\include\proc/pic16f877a.h
+[; ;C:/Program Files (x86)/Microchip/MPLABX/v5.35/packs/Microchip/PIC16Fxxx_DFP/1.2.33/xc8\pic\include\proc/pic16f877a.h: 2965: extern volatile __bit TRISC2 __attribute__((address(0x43A)));
+[v _TRISC2 `Vb ~T0 @X0 0 e@1082 ]
+"2710
+[; ;C:/Program Files (x86)/Microchip/MPLABX/v5.35/packs/Microchip/PIC16Fxxx_DFP/1.2.33/xc8\pic\include\proc/pic16f877a.h: 2710: extern volatile __bit RC2 __attribute__((address(0x3A)));
+[v _RC2 `Vb ~T0 @X0 0 e@58 ]
+"2962
+[; ;C:/Program Files (x86)/Microchip/MPLABX/v5.35/packs/Microchip/PIC16Fxxx_DFP/1.2.33/xc8\pic\include\proc/pic16f877a.h: 2962: extern volatile __bit TRISC1 __attribute__((address(0x439)));
+[v _TRISC1 `Vb ~T0 @X0 0 e@1081 ]
+"2707
+[; ;C:/Program Files (x86)/Microchip/MPLABX/v5.35/packs/Microchip/PIC16Fxxx_DFP/1.2.33/xc8\pic\include\proc/pic16f877a.h: 2707: extern volatile __bit RC1 __attribute__((address(0x39)));
+[v _RC1 `Vb ~T0 @X0 0 e@57 ]
+"5 ../../Desktop/MPLABXProjects/Micro_oven.X/timer.h
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/timer.h: 5: void init_timer2(void);
+[v _init_timer2 `(v ~T0 @X0 0 ef ]
+"2629 C:/Program Files (x86)/Microchip/MPLABX/v5.35/packs/Microchip/PIC16Fxxx_DFP/1.2.33/xc8\pic\include\proc/pic16f877a.h
+[; ;C:/Program Files (x86)/Microchip/MPLABX/v5.35/packs/Microchip/PIC16Fxxx_DFP/1.2.33/xc8\pic\include\proc/pic16f877a.h: 2629: extern volatile __bit PEIE __attribute__((address(0x5E)));
+[v _PEIE `Vb ~T0 @X0 0 e@94 ]
+"2569
+[; ;C:/Program Files (x86)/Microchip/MPLABX/v5.35/packs/Microchip/PIC16Fxxx_DFP/1.2.33/xc8\pic\include\proc/pic16f877a.h: 2569: extern volatile __bit GIE __attribute__((address(0x5F)));
+[v _GIE `Vb ~T0 @X0 0 e@95 ]
+[p mainexit ]
+"36 ../../Desktop/MPLABXProjects/Micro_oven.X/clcd.h
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/clcd.h: 36: void clcd_putch(const char data, unsigned char addr);
+[v _clcd_putch `(v ~T0 @X0 0 ef2`Cuc`uc ]
+"37
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/clcd.h: 37: void clcd_print(const char *str, unsigned char addr);
+[v _clcd_print `(v ~T0 @X0 0 ef2`*Cuc`uc ]
+[v F972 `(v ~T0 @X0 1 tf1`ul ]
+"92 C:/Program Files (x86)/Microchip/MPLABX/v5.35/packs/Microchip/PIC16Fxxx_DFP/1.2.33/xc8\pic\include/pic.h
+[v __delay `JF972 ~T0 @X0 0 e ]
+[p i __delay ]
+"38 ../../Desktop/MPLABXProjects/Micro_oven.X/clcd.h
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/clcd.h: 38: void clear_screen(void);
+[v _clear_screen `(v ~T0 @X0 0 ef ]
+"28 ../../Desktop/MPLABXProjects/Micro_oven.X/matrix_keypad.h
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/matrix_keypad.h: 28: unsigned char read_matrix_keypad(unsigned char mode);
+[v _read_matrix_keypad `(uc ~T0 @X0 0 ef1`uc ]
+"2902 C:/Program Files (x86)/Microchip/MPLABX/v5.35/packs/Microchip/PIC16Fxxx_DFP/1.2.33/xc8\pic\include\proc/pic16f877a.h
+[; ;C:/Program Files (x86)/Microchip/MPLABX/v5.35/packs/Microchip/PIC16Fxxx_DFP/1.2.33/xc8\pic\include\proc/pic16f877a.h: 2902: extern volatile __bit TMR2ON __attribute__((address(0x92)));
+[v _TMR2ON `Vb ~T0 @X0 0 e@146 ]
+"27 ../../Desktop/MPLABXProjects/Micro_oven.X/mo.h
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/mo.h: 27: void display_menu(void);
+[v _display_menu `(v ~T0 @X0 0 ef ]
+"28
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/mo.h: 28: void set_time(unsigned char key, unsigned char reset_flag);
+[v _set_time `(v ~T0 @X0 0 ef2`uc`uc ]
+"30
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/mo.h: 30: unsigned char set_temp(unsigned char key, unsigned char reset_flag);
+[v _set_temp `(uc ~T0 @X0 0 ef2`uc`uc ]
+"29
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/mo.h: 29: void time_screen(void);
+[v _time_screen `(v ~T0 @X0 0 ef ]
+"54 C:/Program Files (x86)/Microchip/MPLABX/v5.35/packs/Microchip/PIC16Fxxx_DFP/1.2.33/xc8\pic\include\proc/pic16f877a.h
+[; ;C:/Program Files (x86)/Microchip/MPLABX/v5.35/packs/Microchip/PIC16Fxxx_DFP/1.2.33/xc8\pic\include\proc/pic16f877a.h: 54: __asm("INDF equ 00h");
+[; <" INDF equ 00h ;# ">
+"61
+[; ;C:/Program Files (x86)/Microchip/MPLABX/v5.35/packs/Microchip/PIC16Fxxx_DFP/1.2.33/xc8\pic\include\proc/pic16f877a.h: 61: __asm("TMR0 equ 01h");
+[; <" TMR0 equ 01h ;# ">
+"68
+[; ;C:/Program Files (x86)/Microchip/MPLABX/v5.35/packs/Microchip/PIC16Fxxx_DFP/1.2.33/xc8\pic\include\proc/pic16f877a.h: 68: __asm("PCL equ 02h");
+[; <" PCL equ 02h ;# ">
+"75
+[; ;C:/Program Files (x86)/Microchip/MPLABX/v5.35/packs/Microchip/PIC16Fxxx_DFP/1.2.33/xc8\pic\include\proc/pic16f877a.h: 75: __asm("STATUS equ 03h");
+[; <" STATUS equ 03h ;# ">
+"161
+[; ;C:/Program Files (x86)/Microchip/MPLABX/v5.35/packs/Microchip/PIC16Fxxx_DFP/1.2.33/xc8\pic\include\proc/pic16f877a.h: 161: __asm("FSR equ 04h");
+[; <" FSR equ 04h ;# ">
+"168
+[; ;C:/Program Files (x86)/Microchip/MPLABX/v5.35/packs/Microchip/PIC16Fxxx_DFP/1.2.33/xc8\pic\include\proc/pic16f877a.h: 168: __asm("PORTA equ 05h");
+[; <" PORTA equ 05h ;# ">
+"218
+[; ;C:/Program Files (x86)/Microchip/MPLABX/v5.35/packs/Microchip/PIC16Fxxx_DFP/1.2.33/xc8\pic\include\proc/pic16f877a.h: 218: __asm("PORTB equ 06h");
+[; <" PORTB equ 06h ;# ">
+"280
+[; ;C:/Program Files (x86)/Microchip/MPLABX/v5.35/packs/Microchip/PIC16Fxxx_DFP/1.2.33/xc8\pic\include\proc/pic16f877a.h: 280: __asm("PORTC equ 07h");
+[; <" PORTC equ 07h ;# ">
+"342
+[; ;C:/Program Files (x86)/Microchip/MPLABX/v5.35/packs/Microchip/PIC16Fxxx_DFP/1.2.33/xc8\pic\include\proc/pic16f877a.h: 342: __asm("PORTD equ 08h");
+[; <" PORTD equ 08h ;# ">
+"404
+[; ;C:/Program Files (x86)/Microchip/MPLABX/v5.35/packs/Microchip/PIC16Fxxx_DFP/1.2.33/xc8\pic\include\proc/pic16f877a.h: 404: __asm("PORTE equ 09h");
+[; <" PORTE equ 09h ;# ">
+"436
+[; ;C:/Program Files (x86)/Microchip/MPLABX/v5.35/packs/Microchip/PIC16Fxxx_DFP/1.2.33/xc8\pic\include\proc/pic16f877a.h: 436: __asm("PCLATH equ 0Ah");
+[; <" PCLATH equ 0Ah ;# ">
+"456
+[; ;C:/Program Files (x86)/Microchip/MPLABX/v5.35/packs/Microchip/PIC16Fxxx_DFP/1.2.33/xc8\pic\include\proc/pic16f877a.h: 456: __asm("INTCON equ 0Bh");
+[; <" INTCON equ 0Bh ;# ">
+"534
+[; ;C:/Program Files (x86)/Microchip/MPLABX/v5.35/packs/Microchip/PIC16Fxxx_DFP/1.2.33/xc8\pic\include\proc/pic16f877a.h: 534: __asm("PIR1 equ 0Ch");
+[; <" PIR1 equ 0Ch ;# ">
+"596
+[; ;C:/Program Files (x86)/Microchip/MPLABX/v5.35/packs/Microchip/PIC16Fxxx_DFP/1.2.33/xc8\pic\include\proc/pic16f877a.h: 596: __asm("PIR2 equ 0Dh");
+[; <" PIR2 equ 0Dh ;# ">
+"636
+[; ;C:/Program Files (x86)/Microchip/MPLABX/v5.35/packs/Microchip/PIC16Fxxx_DFP/1.2.33/xc8\pic\include\proc/pic16f877a.h: 636: __asm("TMR1 equ 0Eh");
+[; <" TMR1 equ 0Eh ;# ">
+"643
+[; ;C:/Program Files (x86)/Microchip/MPLABX/v5.35/packs/Microchip/PIC16Fxxx_DFP/1.2.33/xc8\pic\include\proc/pic16f877a.h: 643: __asm("TMR1L equ 0Eh");
+[; <" TMR1L equ 0Eh ;# ">
+"650
+[; ;C:/Program Files (x86)/Microchip/MPLABX/v5.35/packs/Microchip/PIC16Fxxx_DFP/1.2.33/xc8\pic\include\proc/pic16f877a.h: 650: __asm("TMR1H equ 0Fh");
+[; <" TMR1H equ 0Fh ;# ">
+"657
+[; ;C:/Program Files (x86)/Microchip/MPLABX/v5.35/packs/Microchip/PIC16Fxxx_DFP/1.2.33/xc8\pic\include\proc/pic16f877a.h: 657: __asm("T1CON equ 010h");
+[; <" T1CON equ 010h ;# ">
+"732
+[; ;C:/Program Files (x86)/Microchip/MPLABX/v5.35/packs/Microchip/PIC16Fxxx_DFP/1.2.33/xc8\pic\include\proc/pic16f877a.h: 732: __asm("TMR2 equ 011h");
+[; <" TMR2 equ 011h ;# ">
+"739
+[; ;C:/Program Files (x86)/Microchip/MPLABX/v5.35/packs/Microchip/PIC16Fxxx_DFP/1.2.33/xc8\pic\include\proc/pic16f877a.h: 739: __asm("T2CON equ 012h");
+[; <" T2CON equ 012h ;# ">
+"810
+[; ;C:/Program Files (x86)/Microchip/MPLABX/v5.35/packs/Microchip/PIC16Fxxx_DFP/1.2.33/xc8\pic\include\proc/pic16f877a.h: 810: __asm("SSPBUF equ 013h");
+[; <" SSPBUF equ 013h ;# ">
+"817
+[; ;C:/Program Files (x86)/Microchip/MPLABX/v5.35/packs/Microchip/PIC16Fxxx_DFP/1.2.33/xc8\pic\include\proc/pic16f877a.h: 817: __asm("SSPCON equ 014h");
+[; <" SSPCON equ 014h ;# ">
+"887
+[; ;C:/Program Files (x86)/Microchip/MPLABX/v5.35/packs/Microchip/PIC16Fxxx_DFP/1.2.33/xc8\pic\include\proc/pic16f877a.h: 887: __asm("CCPR1 equ 015h");
+[; <" CCPR1 equ 015h ;# ">
+"894
+[; ;C:/Program Files (x86)/Microchip/MPLABX/v5.35/packs/Microchip/PIC16Fxxx_DFP/1.2.33/xc8\pic\include\proc/pic16f877a.h: 894: __asm("CCPR1L equ 015h");
+[; <" CCPR1L equ 015h ;# ">
+"901
+[; ;C:/Program Files (x86)/Microchip/MPLABX/v5.35/packs/Microchip/PIC16Fxxx_DFP/1.2.33/xc8\pic\include\proc/pic16f877a.h: 901: __asm("CCPR1H equ 016h");
+[; <" CCPR1H equ 016h ;# ">
+"908
+[; ;C:/Program Files (x86)/Microchip/MPLABX/v5.35/packs/Microchip/PIC16Fxxx_DFP/1.2.33/xc8\pic\include\proc/pic16f877a.h: 908: __asm("CCP1CON equ 017h");
+[; <" CCP1CON equ 017h ;# ">
+"966
+[; ;C:/Program Files (x86)/Microchip/MPLABX/v5.35/packs/Microchip/PIC16Fxxx_DFP/1.2.33/xc8\pic\include\proc/pic16f877a.h: 966: __asm("RCSTA equ 018h");
+[; <" RCSTA equ 018h ;# ">
+"1061
+[; ;C:/Program Files (x86)/Microchip/MPLABX/v5.35/packs/Microchip/PIC16Fxxx_DFP/1.2.33/xc8\pic\include\proc/pic16f877a.h: 1061: __asm("TXREG equ 019h");
+[; <" TXREG equ 019h ;# ">
+"1068
+[; ;C:/Program Files (x86)/Microchip/MPLABX/v5.35/packs/Microchip/PIC16Fxxx_DFP/1.2.33/xc8\pic\include\proc/pic16f877a.h: 1068: __asm("RCREG equ 01Ah");
+[; <" RCREG equ 01Ah ;# ">
+"1075
+[; ;C:/Program Files (x86)/Microchip/MPLABX/v5.35/packs/Microchip/PIC16Fxxx_DFP/1.2.33/xc8\pic\include\proc/pic16f877a.h: 1075: __asm("CCPR2 equ 01Bh");
+[; <" CCPR2 equ 01Bh ;# ">
+"1082
+[; ;C:/Program Files (x86)/Microchip/MPLABX/v5.35/packs/Microchip/PIC16Fxxx_DFP/1.2.33/xc8\pic\include\proc/pic16f877a.h: 1082: __asm("CCPR2L equ 01Bh");
+[; <" CCPR2L equ 01Bh ;# ">
+"1089
+[; ;C:/Program Files (x86)/Microchip/MPLABX/v5.35/packs/Microchip/PIC16Fxxx_DFP/1.2.33/xc8\pic\include\proc/pic16f877a.h: 1089: __asm("CCPR2H equ 01Ch");
+[; <" CCPR2H equ 01Ch ;# ">
+"1096
+[; ;C:/Program Files (x86)/Microchip/MPLABX/v5.35/packs/Microchip/PIC16Fxxx_DFP/1.2.33/xc8\pic\include\proc/pic16f877a.h: 1096: __asm("CCP2CON equ 01Dh");
+[; <" CCP2CON equ 01Dh ;# ">
+"1154
+[; ;C:/Program Files (x86)/Microchip/MPLABX/v5.35/packs/Microchip/PIC16Fxxx_DFP/1.2.33/xc8\pic\include\proc/pic16f877a.h: 1154: __asm("ADRESH equ 01Eh");
+[; <" ADRESH equ 01Eh ;# ">
+"1161
+[; ;C:/Program Files (x86)/Microchip/MPLABX/v5.35/packs/Microchip/PIC16Fxxx_DFP/1.2.33/xc8\pic\include\proc/pic16f877a.h: 1161: __asm("ADCON0 equ 01Fh");
+[; <" ADCON0 equ 01Fh ;# ">
+"1257
+[; ;C:/Program Files (x86)/Microchip/MPLABX/v5.35/packs/Microchip/PIC16Fxxx_DFP/1.2.33/xc8\pic\include\proc/pic16f877a.h: 1257: __asm("OPTION_REG equ 081h");
+[; <" OPTION_REG equ 081h ;# ">
+"1327
+[; ;C:/Program Files (x86)/Microchip/MPLABX/v5.35/packs/Microchip/PIC16Fxxx_DFP/1.2.33/xc8\pic\include\proc/pic16f877a.h: 1327: __asm("TRISA equ 085h");
+[; <" TRISA equ 085h ;# ">
+"1377
+[; ;C:/Program Files (x86)/Microchip/MPLABX/v5.35/packs/Microchip/PIC16Fxxx_DFP/1.2.33/xc8\pic\include\proc/pic16f877a.h: 1377: __asm("TRISB equ 086h");
+[; <" TRISB equ 086h ;# ">
+"1439
+[; ;C:/Program Files (x86)/Microchip/MPLABX/v5.35/packs/Microchip/PIC16Fxxx_DFP/1.2.33/xc8\pic\include\proc/pic16f877a.h: 1439: __asm("TRISC equ 087h");
+[; <" TRISC equ 087h ;# ">
+"1501
+[; ;C:/Program Files (x86)/Microchip/MPLABX/v5.35/packs/Microchip/PIC16Fxxx_DFP/1.2.33/xc8\pic\include\proc/pic16f877a.h: 1501: __asm("TRISD equ 088h");
+[; <" TRISD equ 088h ;# ">
+"1563
+[; ;C:/Program Files (x86)/Microchip/MPLABX/v5.35/packs/Microchip/PIC16Fxxx_DFP/1.2.33/xc8\pic\include\proc/pic16f877a.h: 1563: __asm("TRISE equ 089h");
+[; <" TRISE equ 089h ;# ">
+"1620
+[; ;C:/Program Files (x86)/Microchip/MPLABX/v5.35/packs/Microchip/PIC16Fxxx_DFP/1.2.33/xc8\pic\include\proc/pic16f877a.h: 1620: __asm("PIE1 equ 08Ch");
+[; <" PIE1 equ 08Ch ;# ">
+"1682
+[; ;C:/Program Files (x86)/Microchip/MPLABX/v5.35/packs/Microchip/PIC16Fxxx_DFP/1.2.33/xc8\pic\include\proc/pic16f877a.h: 1682: __asm("PIE2 equ 08Dh");
+[; <" PIE2 equ 08Dh ;# ">
+"1722
+[; ;C:/Program Files (x86)/Microchip/MPLABX/v5.35/packs/Microchip/PIC16Fxxx_DFP/1.2.33/xc8\pic\include\proc/pic16f877a.h: 1722: __asm("PCON equ 08Eh");
+[; <" PCON equ 08Eh ;# ">
+"1756
+[; ;C:/Program Files (x86)/Microchip/MPLABX/v5.35/packs/Microchip/PIC16Fxxx_DFP/1.2.33/xc8\pic\include\proc/pic16f877a.h: 1756: __asm("SSPCON2 equ 091h");
+[; <" SSPCON2 equ 091h ;# ">
+"1818
+[; ;C:/Program Files (x86)/Microchip/MPLABX/v5.35/packs/Microchip/PIC16Fxxx_DFP/1.2.33/xc8\pic\include\proc/pic16f877a.h: 1818: __asm("PR2 equ 092h");
+[; <" PR2 equ 092h ;# ">
+"1825
+[; ;C:/Program Files (x86)/Microchip/MPLABX/v5.35/packs/Microchip/PIC16Fxxx_DFP/1.2.33/xc8\pic\include\proc/pic16f877a.h: 1825: __asm("SSPADD equ 093h");
+[; <" SSPADD equ 093h ;# ">
+"1832
+[; ;C:/Program Files (x86)/Microchip/MPLABX/v5.35/packs/Microchip/PIC16Fxxx_DFP/1.2.33/xc8\pic\include\proc/pic16f877a.h: 1832: __asm("SSPSTAT equ 094h");
+[; <" SSPSTAT equ 094h ;# ">
+"2001
+[; ;C:/Program Files (x86)/Microchip/MPLABX/v5.35/packs/Microchip/PIC16Fxxx_DFP/1.2.33/xc8\pic\include\proc/pic16f877a.h: 2001: __asm("TXSTA equ 098h");
+[; <" TXSTA equ 098h ;# ">
+"2082
+[; ;C:/Program Files (x86)/Microchip/MPLABX/v5.35/packs/Microchip/PIC16Fxxx_DFP/1.2.33/xc8\pic\include\proc/pic16f877a.h: 2082: __asm("SPBRG equ 099h");
+[; <" SPBRG equ 099h ;# ">
+"2089
+[; ;C:/Program Files (x86)/Microchip/MPLABX/v5.35/packs/Microchip/PIC16Fxxx_DFP/1.2.33/xc8\pic\include\proc/pic16f877a.h: 2089: __asm("CMCON equ 09Ch");
+[; <" CMCON equ 09Ch ;# ">
+"2159
+[; ;C:/Program Files (x86)/Microchip/MPLABX/v5.35/packs/Microchip/PIC16Fxxx_DFP/1.2.33/xc8\pic\include\proc/pic16f877a.h: 2159: __asm("CVRCON equ 09Dh");
+[; <" CVRCON equ 09Dh ;# ">
+"2224
+[; ;C:/Program Files (x86)/Microchip/MPLABX/v5.35/packs/Microchip/PIC16Fxxx_DFP/1.2.33/xc8\pic\include\proc/pic16f877a.h: 2224: __asm("ADRESL equ 09Eh");
+[; <" ADRESL equ 09Eh ;# ">
+"2231
+[; ;C:/Program Files (x86)/Microchip/MPLABX/v5.35/packs/Microchip/PIC16Fxxx_DFP/1.2.33/xc8\pic\include\proc/pic16f877a.h: 2231: __asm("ADCON1 equ 09Fh");
+[; <" ADCON1 equ 09Fh ;# ">
+"2290
+[; ;C:/Program Files (x86)/Microchip/MPLABX/v5.35/packs/Microchip/PIC16Fxxx_DFP/1.2.33/xc8\pic\include\proc/pic16f877a.h: 2290: __asm("EEDATA equ 010Ch");
+[; <" EEDATA equ 010Ch ;# ">
+"2297
+[; ;C:/Program Files (x86)/Microchip/MPLABX/v5.35/packs/Microchip/PIC16Fxxx_DFP/1.2.33/xc8\pic\include\proc/pic16f877a.h: 2297: __asm("EEADR equ 010Dh");
+[; <" EEADR equ 010Dh ;# ">
+"2304
+[; ;C:/Program Files (x86)/Microchip/MPLABX/v5.35/packs/Microchip/PIC16Fxxx_DFP/1.2.33/xc8\pic\include\proc/pic16f877a.h: 2304: __asm("EEDATH equ 010Eh");
+[; <" EEDATH equ 010Eh ;# ">
+"2311
+[; ;C:/Program Files (x86)/Microchip/MPLABX/v5.35/packs/Microchip/PIC16Fxxx_DFP/1.2.33/xc8\pic\include\proc/pic16f877a.h: 2311: __asm("EEADRH equ 010Fh");
+[; <" EEADRH equ 010Fh ;# ">
+"2318
+[; ;C:/Program Files (x86)/Microchip/MPLABX/v5.35/packs/Microchip/PIC16Fxxx_DFP/1.2.33/xc8\pic\include\proc/pic16f877a.h: 2318: __asm("EECON1 equ 018Ch");
+[; <" EECON1 equ 018Ch ;# ">
+"2363
+[; ;C:/Program Files (x86)/Microchip/MPLABX/v5.35/packs/Microchip/PIC16Fxxx_DFP/1.2.33/xc8\pic\include\proc/pic16f877a.h: 2363: __asm("EECON2 equ 018Dh");
+[; <" EECON2 equ 018Dh ;# ">
+"9 ../../Desktop/MPLABXProjects/Micro_oven.X/main.c
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 9:     RC1 = 0;
+[p x WDTE  =  OFF ]
+"12
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 12: 
+[v _init_config `(v ~T0 @X0 1 ef ]
+{
+[e :U _init_config ]
+[f ]
+"13
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 13:     PEIE = 1;
+[e ( _init_clcd ..  ]
+"14
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 14: 
+[e ( _init_matrix_keypad ..  ]
+"16
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 16: 
+[e = _TRISC2 -> -> 0 `i `b ]
+"17
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 17: }
+[e = _RC2 -> -> 0 `i `b ]
+"19
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 19: 
+[e = _TRISC1 -> -> 0 `i `b ]
+"20
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 20: unsigned char operation_flag = 0x01;
+[e = _RC1 -> -> 0 `i `b ]
+"22
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 22: void main(void) {
+[e ( _init_timer2 ..  ]
+"24
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 24:     unsigned flag;
+[e = _PEIE -> -> 1 `i `b ]
+"26
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 26:     unsigned char key;
+[e = _GIE -> -> 1 `i `b ]
+"28
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 28: 
+[e :UE 99 ]
+}
+"31
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 31: 
+[v _operation_flag `uc ~T0 @X0 1 e ]
+[i _operation_flag
+-> -> 1 `i `uc
+]
+"32
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 32:         if(operation_flag == 0x01){
+[v _sec `uc ~T0 @X0 1 e ]
+[v _min `uc ~T0 @X0 1 e ]
+[v $root$_main `(v ~T0 @X0 0 e ]
+"33
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 33:             for(unsigned char i=0;i<16;i++){
+[v _main `(v ~T0 @X0 1 ef ]
+{
+[e :U _main ]
+[f ]
+"35
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 35:             }
+[v _flag `ui ~T0 @X0 1 a ]
+"37
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 37:             clcd_print("MICROWAVE OVEN",(0x90 + 0));
+[v _key `uc ~T0 @X0 1 a ]
+"38
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 38:             for(unsigned char i=0;i<16;i++){
+[v _reset_flag `uc ~T0 @X0 1 a ]
+[e = _reset_flag -> -> 242 `i `uc ]
+"40
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 40:             }
+[e ( _init_config ..  ]
+"41
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 41:             _delay((unsigned long)((2000)*(20000000/4000.0)));
+[e :U 102 ]
+{
+"43
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 43:             operation_flag = 0x02;
+[e $ ! == -> _operation_flag `i -> 1 `i 104  ]
+{
+"44
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 44:             clear_screen();
+{
+[v _i `uc ~T0 @X0 1 a ]
+[e = _i -> -> 0 `i `uc ]
+[e $ < -> _i `i -> 16 `i 105  ]
+[e $U 106  ]
+[e :U 105 ]
+{
+"45
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 45:         }
+[e ( _clcd_putch (2 , -> -> 255 `i `uc -> + -> 128 `i -> _i `i `uc ]
+"46
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 46: 
+}
+"44
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 44:             clear_screen();
+[e ++ _i -> -> 1 `i `uc ]
+[e $ < -> _i `i -> 16 `i 105  ]
+[e :U 106 ]
+"46
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 46: 
+}
+"47
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 47:         key = read_matrix_keypad(1);
+[e ( _clcd_print (2 , :s 1C -> + -> 192 `i -> 2 `i `uc ]
+"48
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 48: 
+[e ( _clcd_print (2 , :s 2C -> + -> 144 `i -> 0 `i `uc ]
+"49
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 49:         if(operation_flag == 0x02){
+{
+[v _i `uc ~T0 @X0 1 a ]
+[e = _i -> -> 0 `i `uc ]
+[e $ < -> _i `i -> 16 `i 108  ]
+[e $U 109  ]
+[e :U 108 ]
+{
+"50
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 50: 
+[e ( _clcd_putch (2 , -> -> 255 `i `uc -> + -> 208 `i -> _i `i `uc ]
+"51
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 51:             if(key == 1){
+}
+"49
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 49:         if(operation_flag == 0x02){
+[e ++ _i -> -> 1 `i `uc ]
+[e $ < -> _i `i -> 16 `i 108  ]
+[e :U 109 ]
+"51
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 51:             if(key == 1){
+}
+"52
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 52:                 clear_screen();
+[e ( __delay (1 -> * -> -> 2000 `i `d / -> -> 20000000 `l `d .4000.0 `ul ]
+"54
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 54:                 reset_flag = 0xF1;
+[e = _operation_flag -> -> 2 `i `uc ]
+"55
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 55:                 clcd_print("  POWER = 900W  ",(0xC0 + 0));
+[e ( _clear_screen ..  ]
+"56
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 56:                 _delay((unsigned long)((1000)*(20000000/4000.0)));
+}
+[e :U 104 ]
+"58
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 58:             }
+[e = _key ( _read_matrix_keypad (1 -> -> 1 `i `uc ]
+"60
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 60:             else if(key == 2){
+[e $ ! == -> _operation_flag `i -> 2 `i 111  ]
+{
+"62
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 62:                 operation_flag = 0x04;
+[e $ ! == -> _key `i -> 1 `i 112  ]
+{
+"63
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 63:                 reset_flag = 0xF1;
+[e ( _clear_screen ..  ]
+"64
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 64:             }
+[e = _operation_flag -> -> 3 `i `uc ]
+"65
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 65: 
+[e = _reset_flag -> -> 241 `i `uc ]
+"66
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 66:             else if(key == 3){
+[e ( _clcd_print (2 , :s 3C -> + -> 192 `i -> 0 `i `uc ]
+"67
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 67:                 clear_screen();
+[e ( __delay (1 -> * -> -> 1000 `i `d / -> -> 20000000 `l `d .4000.0 `ul ]
+"68
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 68:                 operation_flag = 0x05;
+[e ( _clear_screen ..  ]
+"69
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 69:                 reset_flag = 0xF1;
+}
+[e $U 113  ]
+"71
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 71:             }
+[e :U 112 ]
+[e $ ! == -> _key `i -> 2 `i 114  ]
+{
+"72
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 72: 
+[e ( _clear_screen ..  ]
+"73
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 73:             else if(key == 4){
+[e = _operation_flag -> -> 4 `i `uc ]
+"74
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 74:                 clear_screen();
+[e = _reset_flag -> -> 241 `i `uc ]
+"75
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 75: 
+}
+[e $U 115  ]
+"77
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 77:                 min = 0;
+[e :U 114 ]
+[e $ ! == -> _key `i -> 3 `i 116  ]
+{
+"78
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 78: 
+[e ( _clear_screen ..  ]
+"79
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 79:                 RC2 = 1;
+[e = _operation_flag -> -> 5 `i `uc ]
+"80
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 80: 
+[e = _reset_flag -> -> 241 `i `uc ]
+"81
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 81:                 TMR2ON = 1;
+[e = _flag -> -> 0 `i `ui ]
+"82
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 82: 
+}
+[e $U 117  ]
+"84
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 84:             }
+[e :U 116 ]
+[e $ ! == -> _key `i -> 4 `i 118  ]
+{
+"85
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 85:         }
+[e ( _clear_screen ..  ]
+"87
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 87:         else if(operation_flag == 0x06){
+[e = _sec -> -> 30 `i `uc ]
+"88
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 88: 
+[e = _min -> -> 0 `i `uc ]
+"90
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 90:                 sec +=30;
+[e = _RC2 -> -> 1 `i `b ]
+"92
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 92:                     min++;
+[e = _TMR2ON -> -> 1 `i `b ]
+"94
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 94:                 }
+[e = _operation_flag -> -> 6 `i `uc ]
+"95
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 95: 
+}
+[e :U 118 ]
+[e :U 117 ]
+[e :U 115 ]
+[e :U 113 ]
+"96
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 96:                 if(min>59){
+}
+[e $U 119  ]
+"98
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 98:                     sec = 59;
+[e :U 111 ]
+[e $ ! == -> _operation_flag `i -> 6 `i 120  ]
+{
+"100
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 100:             }
+[e $ ! == -> _key `i -> 4 `i 121  ]
+{
+"101
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 101: 
+[e =+ _sec -> -> 30 `i `uc ]
+"102
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 102:             else if(key == 5){
+[e $ ! >= -> _sec `i -> 60 `i 122  ]
+{
+"103
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 103:                 operation_flag = 0x07;
+[e ++ _min -> -> 1 `i `uc ]
+"104
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 104:             }
+[e = _sec -> - -> _sec `i -> 60 `i `uc ]
+"105
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 105: 
+}
+[e :U 122 ]
+"107
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 107:                 operation_flag = 0x08;
+[e $ ! > -> _min `i -> 59 `i 123  ]
+{
+"108
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 108:             }
+[e = _min -> -> 59 `i `uc ]
+"109
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 109:         }
+[e = _sec -> -> 59 `i `uc ]
+"110
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 110: 
+}
+[e :U 123 ]
+"111
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 111:         else if(operation_flag == 0x07){
+}
+[e $U 124  ]
+"113
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 113:                 RC2 = 1;
+[e :U 121 ]
+[e $ ! == -> _key `i -> 5 `i 125  ]
+{
+"114
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 114:                 TMR2ON = 1;
+[e = _operation_flag -> -> 7 `i `uc ]
+"115
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 115: 
+}
+[e $U 126  ]
+"117
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 117:             }
+[e :U 125 ]
+[e $ ! == -> _key `i -> 6 `i 127  ]
+{
+"118
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 118:             else if(key == 6){
+[e = _operation_flag -> -> 8 `i `uc ]
+"119
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 119:                 operation_flag = 0x08;
+}
+[e :U 127 ]
+[e :U 126 ]
+[e :U 124 ]
+"120
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 120:             }
+}
+[e $U 128  ]
+"122
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 122:         }
+[e :U 120 ]
+[e $ ! == -> _operation_flag `i -> 7 `i 129  ]
+{
+"123
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 123: 
+[e $ ! == -> _key `i -> 4 `i 130  ]
+{
+"124
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 124:         switch(operation_flag){
+[e = _RC2 -> -> 1 `i `b ]
+"125
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 125: 
+[e = _TMR2ON -> -> 1 `i `b ]
+"127
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 127:                 display_menu();
+[e = _operation_flag -> -> 6 `i `uc ]
+"128
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 128:                 break;
+}
+[e $U 131  ]
+"129
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 129: 
+[e :U 130 ]
+[e $ ! == -> _key `i -> 6 `i 132  ]
+{
+"130
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 130:             case 0x03:
+[e = _operation_flag -> -> 8 `i `uc ]
+"131
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 131:                 set_time(key,reset_flag);
+}
+[e :U 132 ]
+[e :U 131 ]
+"133
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 133: 
+}
+[e :U 129 ]
+[e :U 128 ]
+[e :U 119 ]
+"135
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 135:                 set_time(key,reset_flag);
+[e $U 134  ]
+{
+"137
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 137: 
+[e :U 135 ]
+"138
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 138:             case 0x05:
+[e ( _display_menu ..  ]
+"139
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 139:                if(flag == 0){
+[e $U 133  ]
+"141
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 141:                  if (set_temp(key,reset_flag)== 1){
+[e :U 136 ]
+"142
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 142: 
+[e ( _set_time (2 , _key _reset_flag ]
+"143
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 143:                     reset_flag = 0xF1;
+[e $U 133  ]
+"145
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 145:                     flag = 1;
+[e :U 137 ]
+"146
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 146:                     continue;
+[e ( _set_time (2 , _key _reset_flag ]
+"147
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 147:                  }
+[e $U 133  ]
+"149
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 149: 
+[e :U 138 ]
+"150
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 150:                else if(flag == 1){
+[e $ ! == _flag -> -> 0 `i `ui 139  ]
+{
+"152
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 152:                }
+[e $ ! == -> ( _set_temp (2 , _key _reset_flag `i -> 1 `i 140  ]
+{
+"154
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 154: 
+[e = _reset_flag -> -> 241 `i `uc ]
+"156
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 156:                 time_screen();
+[e = _flag -> -> 1 `i `ui ]
+"157
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 157:                 break;
+[e $U 101  ]
+"158
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 158: 
+}
+[e :U 140 ]
+"159
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 159:             case 0x07:
+}
+[e $U 141  ]
+"161
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 161:                 TMR2ON = 0;
+[e :U 139 ]
+[e $ ! == _flag -> -> 1 `i `ui 142  ]
+{
+"162
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 162:                 break;
+[e ( _set_time (2 , _key _reset_flag ]
+"163
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 163: 
+}
+[e :U 142 ]
+[e :U 141 ]
+"164
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 164:             case 0x08:
+[e $U 133  ]
+"166
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 166:                 TMR2ON = 0;
+[e :U 143 ]
+"167
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 167:                 clear_screen();
+[e ( _time_screen ..  ]
+"168
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 168: 
+[e $U 133  ]
+"170
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 170:                 break;
+[e :U 144 ]
+"171
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 171:         }
+[e = _RC2 -> -> 0 `i `b ]
+"172
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 172: 
+[e = _TMR2ON -> -> 0 `i `b ]
+"173
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 173:         reset_flag = 0xF2;
+[e $U 133  ]
+"175
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 175:     }
+[e :U 145 ]
+"176
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 176: }
+[e = _RC2 -> -> 0 `i `b ]
+"177
+[e = _TMR2ON -> -> 0 `i `b ]
+"178
+[e ( _clear_screen ..  ]
+"180
+[e = _operation_flag -> -> 2 `i `uc ]
+"181
+[e $U 133  ]
+"182
+}
+[e $U 133  ]
+[e :U 134 ]
+"135
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 135:                 set_time(key,reset_flag);
+[e [\ _operation_flag , $ -> 2 `i 135
+ , $ -> 3 `i 136
+ , $ -> 4 `i 137
+ , $ -> 5 `i 138
+ , $ -> 6 `i 143
+ , $ -> 7 `i 144
+ , $ -> 8 `i 145
+ 133 ]
+[e :U 133 ]
+"184
+[e = _reset_flag -> -> 242 `i `uc ]
+"186
+}
+[e :U 101 ]
+"41
+[; ;../../Desktop/MPLABXProjects/Micro_oven.X/main.c: 41:             _delay((unsigned long)((2000)*(20000000/4000.0)));
+[e $U 102  ]
+[e :U 103 ]
+"187
+[e :UE 100 ]
+}
+[a 2C 77 73 67 82 79 87 65 86 69 32 79 86 69 78 0 ]
+[a 1C 80 79 87 69 82 73 78 71 32 79 78 32 0 ]
+[a 3C 32 32 80 79 87 69 82 32 61 32 57 48 48 87 32 32 0 ]
