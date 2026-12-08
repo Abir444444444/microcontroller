@@ -1,0 +1,91 @@
+[p GLOBOPT AUTOSTATIC IEEE_DBL IEEE_FLT PIC14 PICREGULAR PICMID ]
+[d version 1.1 ]
+[d edition pro ]
+[d chip 16F877A ]
+[d frameptr 0 ]
+"10 C:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+[v ___fladd __fladd `(d  1 e 4 0 ]
+"3 C:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\strcmp.c
+[v _strcmp strcmp `(i  1 e 2 0 ]
+"4 C:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\Umul8_16.c
+[v __Umul8_16 _Umul8_16 `(ui  1 e 2 0 ]
+"6 C:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\pic\__eeprom.c
+[v ___eecpymem __eecpymem `(v  1 e 1 0 ]
+"39
+[v ___memcpyee __memcpyee `(v  1 e 1 0 ]
+"4 C:\Users\DELL\OneDrive\Desktop\mc\Assignment 17.X\clcd.c
+[v _clcd_write clcd_write `(v  1 s 1 clcd_write ]
+"16
+[v _init_display_controller init_display_controller `(v  1 s 1 init_display_controller ]
+"37
+[v _init_clcd init_clcd `(v  1 e 1 0 ]
+"49
+[v _clcd_print clcd_print `(v  1 e 1 0 ]
+"11 C:\Users\DELL\OneDrive\Desktop\mc\Assignment 17.X\main.c
+[v _init_config init_config `(v  1 s 1 init_config ]
+"15
+[v _main main `(v  1 e 1 0 ]
+"340 C:/Program Files (x86)/Microchip/MPLABX/v5.35/packs/Microchip/PIC16Fxxx_DFP/1.2.33/xc8\pic\include\proc/pic16f877a.h
+[v _PORTD PORTD `VEuc  1 e 1 @8 ]
+"1499
+[v _TRISD TRISD `VEuc  1 e 1 @136 ]
+"2776
+[v _RE1 RE1 `VEb  1 e 0 @73 ]
+"2779
+[v _RE2 RE2 `VEb  1 e 0 @74 ]
+"3010
+[v _TRISE1 TRISE1 `VEb  1 e 0 @1097 ]
+"3013
+[v _TRISE2 TRISE2 `VEb  1 e 0 @1098 ]
+"15 C:\Users\DELL\OneDrive\Desktop\mc\Assignment 17.X\main.c
+[v _main main `(v  1 e 1 0 ]
+{
+"25
+[v main@i i `uc  1 a 1 18 ]
+"17
+[v main@str str `[17]uc  1 a 17 0 ]
+"18
+[v main@delay delay `uc  1 a 1 17 ]
+"16
+[v main@F1156 F1156 `[17]uc  1 s 17 F1156 ]
+"38
+} 0
+"3 C:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\strcmp.c
+[v _strcmp strcmp `(i  1 e 2 0 ]
+{
+[v strcmp@l l `*.4DCuc  1 p 1 0 ]
+[v strcmp@r r `*.24DCuc  1 p 1 1 ]
+"7
+} 0
+"11 C:\Users\DELL\OneDrive\Desktop\mc\Assignment 17.X\main.c
+[v _init_config init_config `(v  1 s 1 init_config ]
+{
+"13
+} 0
+"37 C:\Users\DELL\OneDrive\Desktop\mc\Assignment 17.X\clcd.c
+[v _init_clcd init_clcd `(v  1 e 1 0 ]
+{
+"47
+} 0
+"16
+[v _init_display_controller init_display_controller `(v  1 s 1 init_display_controller ]
+{
+"35
+} 0
+"49
+[v _clcd_print clcd_print `(v  1 e 1 0 ]
+{
+[v clcd_print@str str `*.26DCuc  1 p 2 4 ]
+[v clcd_print@addr addr `uc  1 p 1 6 ]
+"58
+} 0
+"4
+[v _clcd_write clcd_write `(v  1 s 1 clcd_write ]
+{
+[v clcd_write@byte byte `uc  1 p 1 wreg ]
+[v clcd_write@byte byte `uc  1 p 1 wreg ]
+[v clcd_write@mode mode `uc  1 p 1 0 ]
+"6
+[v clcd_write@byte byte `uc  1 p 1 3 ]
+"14
+} 1
