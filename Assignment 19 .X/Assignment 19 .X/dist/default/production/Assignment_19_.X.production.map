@@ -1,0 +1,392 @@
+Microchip MPLAB XC8 Compiler V3.10
+
+Linker command line:
+
+-W-3 \
+  --edf=C:\Program Files\Microchip\xc8\v3.10\pic\dat\20250813170317_en.msgs \
+  -cn -h+dist/default/production\Assignment_19_.X.production.sym \
+  --cmf=dist/default/production\Assignment_19_.X.production.cmf -z \
+  -Q16F877A -oC:\Users\DELL\AppData\Local\Temp\xcAsjng.0\driver_tmp_3.o \
+  --defsym=__MPLAB_BUILD=1 --fixupoverflow=error \
+  -Mdist/default/production/Assignment_19_.X.production.map \
+  --md=C:\Users\DELL\AppData\Local\Temp\xcAsjng.0\driver_tmp_0.dat -E1 \
+  -ver=XC8 Compiler -ACODE=00h-07FFhx4 -ASTRCODE=00h-01FFFh \
+  -ASTRING=00h-0FFhx32 -ACONST=00h-0FFhx32 -AENTRY=00h-0FFhx32 \
+  -ACOMMON=070h-07Fh -ABANK0=020h-06Fh -ABANK1=0A0h-0EFh \
+  -ABANK2=0110h-016Fh -ABANK3=0190h-01EFh \
+  -ARAM=020h-06Fh,0A0h-0EFh,0110h-016Fh,0190h-01EFh \
+  -AABS1=020h-07Fh,0A0h-0EFh,0110h-016Fh,0190h-01EFh -ASFR0=00h-01Fh \
+  -ASFR1=080h-09Fh -ASFR2=0100h-010Fh -ASFR3=0180h-018Fh \
+  -ACONFIG=02007h-02007h -DCONFIG=2 -AIDLOC=02000h-02003h -DIDLOC=2 \
+  -AEEDATA=00h-0FFh/02100h -peeprom_data=EEDATA -DEEDATA=2 -DCODE=2 \
+  -DSTRCODE=2 -DSTRING=2 -DCONST=2 -DENTRY=2 \
+  -preset_vec=00h,intentry,sivt,init,end_init -ppowerup=CODE -pcinit=CODE \
+  -pfunctab=ENTRY -k \
+  C:\Users\DELL\AppData\Local\Temp\xcAsjng.0\driver_tmp_12.o \
+  dist/default/production\Assignment_19_.X.production.o 
+
+Object code version is 3.11
+
+Machine type is 16F877A
+
+
+
+                Name                               Link     Load   Length Selector   Space Scale
+C:\Users\DELL\AppData\Local\Temp\xcAsjng.0\driver_tmp_12.o
+                end_init                              0        0        3        0       0
+                config                             2007     2007        1        0       4
+dist/default/production\Assignment_19_.X.production.o
+                cinit                               7E8      7E8       18      FD0       0
+                config                             2007     2007        1        0       4
+                text8                               5DA      5DA       20      BB4       0
+                text7                               624      624       2F      C48       0
+                text6                               683      683       57      D06       0
+                text5                               5AB      5AB        B      B56       0
+                text4                               59F      59F        6      B3E       0
+                text3                               5A5      5A5        6      B4A       0
+                text2                               5FA      5FA       2A      BF4       0
+                text1                               653      653       30      CA6       0
+                maintext                            6DA      6DA      10E      DB4       0
+                cstackBANK0                          20       20       18       20       1
+                cstackCOMMON                         70       70        B       70       1
+                inittext                            5C7      5C7       13      B8E       0
+                dataBANK0                            38       38       11       20       1
+                dataCOMMON                           7B       7B        1       70       1
+                strings                               3        3       28        6       0
+                idataBANK0                          5B6      5B6       11      B6C       0
+                idataCOMMON                         59E      59E        1      B3C       0
+
+TOTAL           Name                               Link     Load   Length     Space
+        CLASS   CODE           
+                end_init                              0        0        3         0
+                cinit                               7E8      7E8       18         0
+                text8                               5DA      5DA       20         0
+                text7                               624      624       2F         0
+                text6                               683      683       57         0
+                text5                               5AB      5AB        B         0
+                text4                               59F      59F        6         0
+                text3                               5A5      5A5        6         0
+                text2                               5FA      5FA       2A         0
+                text1                               653      653       30         0
+                maintext                            6DA      6DA      10E         0
+                inittext                            5C7      5C7       13         0
+                idataBANK0                          5B6      5B6       11         0
+                idataCOMMON                         59E      59E        1         0
+
+        CLASS   STRCODE        
+
+        CLASS   STRING         
+                strings                               3        3       28         0
+
+        CLASS   CONST          
+
+        CLASS   ENTRY          
+
+        CLASS   COMMON         
+                cstackCOMMON                         70       70        B         1
+                dataCOMMON                           7B       7B        1         1
+
+        CLASS   BANK0          
+                cstackBANK0                          20       20       18         1
+                dataBANK0                            38       38       11         1
+
+        CLASS   BANK1          
+
+        CLASS   BANK2          
+
+        CLASS   BANK3          
+
+        CLASS   RAM            
+
+        CLASS   ABS1           
+                abs_s1                               7E       7E        2         1
+
+        CLASS   SFR0           
+
+        CLASS   SFR1           
+
+        CLASS   SFR2           
+
+        CLASS   SFR3           
+
+        CLASS   CONFIG         
+                config                             2007     2007        1         4
+
+        CLASS   IDLOC          
+
+        CLASS   EEDATA         
+
+        CLASS   HEAP           
+
+        CLASS   STACK          
+
+
+
+SEGMENTS        Name                           Load    Length   Top    Selector   Space  Class     Delta
+
+                reset_vec                      000000  000003  000003         0       0  CODE        2
+                strings                        000003  000028  00002B         6       0  STRING      2
+                cstackBANK0                    000020  000029  000049        20       1  BANK0       1
+                cstackCOMMON                   000070  00000C  00007C        70       1  COMMON      1
+                idataCOMMON                    00059E  000001  00059F       B3C       0  CODE        2
+                text4                          00059F  000006  0005A5       B3E       0  CODE        2
+                text3                          0005A5  000006  0005AB       B4A       0  CODE        2
+                text5                          0005AB  00000B  0005B6       B56       0  CODE        2
+                idataBANK0                     0005B6  000011  0005C7       B6C       0  CODE        2
+                inittext                       0005C7  000013  0005DA       B8E       0  CODE        2
+                text8                          0005DA  000020  0005FA       BB4       0  CODE        2
+                text2                          0005FA  00002A  000624       BF4       0  CODE        2
+                text7                          000624  00002F  000653       C48       0  CODE        2
+                text1                          000653  000030  000683       CA6       0  CODE        2
+                text6                          000683  000057  0006DA       D06       0  CODE        2
+                maintext                       0006DA  00010E  0007E8       DB4       0  CODE        2
+                cinit                          0007E8  000018  000800       FD0       0  CODE        2
+
+
+UNUSED ADDRESS RANGES
+
+        Name                Unused          Largest block    Delta
+        BANK0            0049-006F             27           1
+        BANK1            00A0-00EF             50           1
+        BANK2            0110-016F             60           1
+        BANK3            0190-01EF             60           1
+        CODE             002B-059D            573           2
+                         0800-1FFF            800
+        COMMON           007C-007D              2           1
+        CONST            002B-059D            100           2
+                         0800-1FFF            100
+        EEDATA           2100-21FF            100           2
+        ENTRY            002B-059D            100           2
+                         0800-1FFF            100
+        IDLOC            2000-2003              4           2
+        RAM              0049-006F             27           1
+                         00A0-00EF             50
+                         0110-016F             60
+                         0190-01EF             60
+        SFR0             0000-001F             20           1
+        SFR1             0080-009F             20           1
+        SFR2             0100-010F             10           1
+        SFR3             0180-018F             10           1
+        STRCODE          002B-059D            573           2
+                         0800-1FFF           1800
+        STRING           002B-059D            100           2
+                         0800-1FFF            100
+
+                                  Symbol Table
+
+?_strcmp                         cstackCOMMON 0070
+_PORTB                           (abs)        0006
+_PORTD                           (abs)        0008
+_RE1                             (abs)        0049
+_RE2                             (abs)        004A
+_TRISB                           (abs)        0086
+_TRISD                           (abs)        0088
+_TRISE1                          (abs)        0449
+_TRISE2                          (abs)        044A
+__H__absolute__                  __absolute__ 0000
+__Habs1                          abs1         0000
+__Hbank0                         bank0        0000
+__Hbank1                         bank1        0000
+__Hbank2                         bank2        0000
+__Hbank3                         bank3        0000
+__Hcinit                         cinit        0800
+__Hclrtext                       clrtext      0000
+__Hcode                          code         0000
+__Hcommon                        common       0000
+__Hconfig                        config       2008
+__HcstackBANK0                   cstackBANK0  0000
+__HcstackCOMMON                  cstackCOMMON 0000
+__HdataBANK0                     dataBANK0    0000
+__HdataCOMMON                    dataCOMMON   0000
+__Heeprom_data                   eeprom_data  0000
+__Hend_init                      end_init     0003
+__Hfunctab                       functab      0000
+__Hheap                          heap         0000
+__HidataBANK0                    idataBANK0   0000
+__HidataCOMMON                   idataCOMMON  0000
+__Hinit                          init         0000
+__Hinittext                      inittext     0000
+__Hintentry                      intentry     0000
+__Hmaintext                      maintext     0000
+__Hpowerup                       powerup      0000
+__Hram                           ram          0000
+__Hreset_vec                     reset_vec    0000
+__Hsfr0                          sfr0         0000
+__Hsfr1                          sfr1         0000
+__Hsfr2                          sfr2         0000
+__Hsfr3                          sfr3         0000
+__Hsivt                          sivt         0000
+__Hspace_0                       (abs)        0800
+__Hspace_1                       (abs)        007C
+__Hspace_2                       (abs)        0000
+__Hspace_3                       (abs)        0000
+__Hspace_4                       (abs)        400F
+__Hstack                         stack        0000
+__Hstrings                       strings      0000
+__Htext                          text         0000
+__L__absolute__                  __absolute__ 0000
+__Labs1                          abs1         0000
+__Lbank0                         bank0        0000
+__Lbank1                         bank1        0000
+__Lbank2                         bank2        0000
+__Lbank3                         bank3        0000
+__Lcinit                         cinit        07E8
+__Lclrtext                       clrtext      0000
+__Lcode                          code         0000
+__Lcommon                        common       0000
+__Lconfig                        config       0000
+__LcstackBANK0                   cstackBANK0  0000
+__LcstackCOMMON                  cstackCOMMON 0000
+__LdataBANK0                     dataBANK0    0000
+__LdataCOMMON                    dataCOMMON   0000
+__Leeprom_data                   eeprom_data  0000
+__Lend_init                      end_init     0000
+__Lfunctab                       functab      0000
+__Lheap                          heap         0000
+__LidataBANK0                    idataBANK0   0000
+__LidataCOMMON                   idataCOMMON  0000
+__Linit                          init         0000
+__Linittext                      inittext     0000
+__Lintentry                      intentry     0000
+__Lmaintext                      maintext     0000
+__Lpowerup                       powerup      0000
+__Lram                           ram          0000
+__Lreset_vec                     reset_vec    0000
+__Lsfr0                          sfr0         0000
+__Lsfr1                          sfr1         0000
+__Lsfr2                          sfr2         0000
+__Lsfr3                          sfr3         0000
+__Lsivt                          sivt         0000
+__Lspace_0                       (abs)        0000
+__Lspace_1                       (abs)        0000
+__Lspace_2                       (abs)        0000
+__Lspace_3                       (abs)        0000
+__Lspace_4                       (abs)        0000
+__Lstack                         stack        0000
+__Lstrings                       strings      0000
+__Ltext                          text         0000
+__S0                             (abs)        0800
+__S1                             (abs)        007C
+__S3                             (abs)        0000
+___heap_hi                       (abs)        0000
+___heap_lo                       (abs)        0000
+___int_sp                        stack        0000
+___int_stack_hi                  stack        0000
+___int_stack_lo                  stack        0000
+___latbits                       (abs)        0002
+___sp                            stack        0000
+___stack_hi                      stack        0000
+___stack_lo                      stack        0000
+___stackhi                       (abs)        0000
+___stacklo                       (abs)        0000
+__end_of__initialization         cinit        07FC
+__end_of__stringtab              strings      0013
+__end_of_clcd_print              text7        0653
+__end_of_clcd_write              text8        05FA
+__end_of_init_clcd               text5        05B6
+__end_of_init_config             text4        05A5
+__end_of_init_digital_keypad     text3        05AB
+__end_of_init_display_controller text6        06DA
+__end_of_main                    maintext     07E8
+__end_of_read_digital_keypad     text2        0624
+__end_of_strcmp                  text1        0683
+__initialization                 cinit        07E8
+__pcstackBANK0                   cstackBANK0  0020
+__pcstackCOMMON                  cstackCOMMON 0070
+__pdataBANK0                     dataBANK0    0038
+__pdataCOMMON                    dataCOMMON   007B
+__pidataBANK0                    idataBANK0   05B6
+__pidataCOMMON                   idataCOMMON  059E
+__pmaintext                      maintext     06DA
+__pstrings                       strings      0003
+__ptext1                         text1        0653
+__ptext2                         text2        05FA
+__ptext3                         text3        05A5
+__ptext4                         text4        059F
+__ptext5                         text5        05AB
+__ptext6                         text6        0683
+__ptext7                         text7        0624
+__ptext8                         text8        05DA
+__stringbase                     strings      0012
+__stringtab                      strings      0003
+_clcd_print                      text7        0624
+_clcd_write                      text8        05DA
+_init_clcd                       text5        05AB
+_init_config                     text4        059F
+_init_digital_keypad             text3        05A5
+_init_display_controller         text6        0683
+_main                            maintext     06DA
+_read_digital_keypad             text2        05FA
+_strcmp                          text1        0653
+btemp                            (abs)        007E
+btemp0                           (abs)        007E
+btemp1                           (abs)        007F
+clcd_print@addr                  cstackCOMMON 0076
+clcd_print@str                   cstackCOMMON 0074
+clcd_write@byte                  cstackCOMMON 0073
+clcd_write@mode                  cstackCOMMON 0070
+end_of_initialization            cinit        07FC
+init_fetch0                      inittext     05C7
+init_ram0                        inittext     05CB
+intlevel0                        functab      0000
+intlevel1                        functab      0000
+intlevel2                        functab      0000
+intlevel3                        functab      0000
+intlevel4                        functab      0000
+intlevel5                        functab      0000
+ltemp0a                          (abs)        0080
+main@F1159                       dataBANK0    0038
+main@delay                       cstackBANK0  0033
+main@flag1                       cstackBANK0  0032
+main@i                           cstackBANK0  0037
+main@j                           cstackBANK0  0035
+main@key                         cstackBANK0  0034
+main@mod_flag                    cstackBANK0  0036
+main@str                         cstackBANK0  0020
+main@temp                        cstackBANK0  0031
+read_digital_keypad@mode         cstackCOMMON 0071
+read_digital_keypad@once         dataCOMMON   007B
+reset_vec                        reset_vec    0000
+start                            init         0000
+start_initialization             cinit        07E8
+strcmp@l                         cstackCOMMON 0070
+strcmp@r                         cstackCOMMON 0071
+ttemp0a                          (abs)        007F
+wtemp0                           (abs)        007E
+wtemp0a                          (abs)        007F
+
+
+MODULE INFORMATION
+
+Module		Function		Class		Link	Load	Size
+digital_keypad.c
+		_init_digital_keypad		CODE           	05A5	0000	6
+		_read_digital_keypad		CODE           	05FA	0000	42
+
+digital_keypad.c estimated size: 48
+
+shared
+		__stringtab    		STRING         	0003	0000	16
+		__initialization		CODE           	07E8	0000	20
+
+shared estimated size: 36
+
+clcd.c
+		_clcd_write    		CODE           	05DA	0000	32
+		_clcd_print    		CODE           	0624	0000	47
+		_init_display_controller		CODE           	0683	0000	87
+		_init_clcd     		CODE           	05AB	0000	11
+
+clcd.c estimated size: 177
+
+C:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\strcmp.c
+		_strcmp        		CODE           	0653	0000	48
+
+C:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\strcmp.c estimated size: 48
+
+main.c
+		_main          		CODE           	06DA	0000	270
+		_init_config   		CODE           	059F	0000	6
+
+main.c estimated size: 276
+
