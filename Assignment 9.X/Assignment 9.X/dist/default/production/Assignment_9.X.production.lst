@@ -1,0 +1,1944 @@
+
+
+Microchip MPLAB XC8 Assembler V3.10 build 20250813170317 
+                                                                                               Wed Jul 22 10:07:39 2026
+
+Microchip MPLAB XC8 C Compiler v3.10 (Free license) build 20250813170317 Og1 
+     1                           	processor	16F877A
+     2                           	pagewidth 120
+     3                           	opt	flic
+     4                           	psect	idataCOMMON,global,class=CODE,space=0,delta=2,noexec
+     5                           	psect	idataBANK0,global,class=CODE,space=0,delta=2,noexec
+     6                           	psect	cinit,global,class=CODE,space=0,merge=1,delta=2
+     7                           	psect	bssCOMMON,global,class=COMMON,space=1,delta=1,noexec
+     8                           	psect	dataCOMMON,global,class=COMMON,space=1,delta=1,noexec
+     9                           	psect	bssBANK0,global,class=BANK0,space=1,delta=1,noexec
+    10                           	psect	dataBANK0,global,class=BANK0,space=1,delta=1,noexec
+    11                           	psect	inittext,global,class=CODE,space=0,delta=2
+    12                           	psect	cstackCOMMON,global,class=COMMON,space=1,delta=1,noexec
+    13                           	psect	cstackBANK0,global,class=BANK0,space=1,delta=1,noexec
+    14                           	psect	maintext,global,class=CODE,space=0,split=1,delta=2
+    15                           	psect	text1,local,class=CODE,space=0,merge=1,delta=2
+    16                           	psect	text2,local,class=CODE,space=0,merge=1,delta=2
+    17                           	psect	text3,local,class=CODE,space=0,merge=1,delta=2
+    18                           	psect	text4,local,class=CODE,space=0,merge=1,delta=2
+    19                           	psect	text5,local,class=CODE,space=0,merge=1,delta=2,group=1
+    20                           	psect	text6,local,class=CODE,space=0,merge=1,delta=2,group=1
+    21                           	psect	text7,local,class=CODE,space=0,merge=1,delta=2
+    22                           	psect	intentry,global,class=CODE,space=0,delta=2
+    23                           	psect	config,global,abs,ovrld,class=CONFIG,space=4,delta=2,noexec
+    24                           	dabs	1,0x7E,2
+    25     0000                     
+    26                           ; Version 2.20
+    27                           ; Generated 12/02/2020 GMT
+    28                           ; 
+    29                           ; Copyright © 2020, Microchip Technology Inc. and its subsidiaries ("Microchip")
+    30                           ; All rights reserved.
+    31                           ; 
+    32                           ; This software is developed by Microchip Technology Inc. and its subsidiaries ("Microch
+      +                          ip").
+    33                           ; 
+    34                           ; Redistribution and use in source and binary forms, with or without modification, are
+    35                           ; permitted provided that the following conditions are met:
+    36                           ; 
+    37                           ;     1. Redistributions of source code must retain the above copyright notice, this lis
+      +                          t of
+    38                           ;        conditions and the following disclaimer.
+    39                           ; 
+    40                           ;     2. Redistributions in binary form must reproduce the above copyright notice, this 
+      +                          list
+    41                           ;        of conditions and the following disclaimer in the documentation and/or other
+    42                           ;        materials provided with the distribution.
+    43                           ; 
+    44                           ;     3. Microchip's name may not be used to endorse or promote products derived from th
+      +                          is
+    45                           ;        software without specific prior written permission.
+    46                           ; 
+    47                           ; THIS SOFTWARE IS PROVIDED BY MICROCHIP "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES,
+    48                           ; INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS F
+      +                          OR
+    49                           ; PURPOSE ARE DISCLAIMED.  IN NO EVENT SHALL MICROCHIP BE LIABLE FOR ANY DIRECT, INDIREC
+      +                          T,
+    50                           ; INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING BUT NOT LIMITED TO
+    51                           ; PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA OR PROFITS; OR BUSINESS
+    52                           ; INTERRUPTION) HOWSOEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, ST
+      +                          RICT
+    53                           ; LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE U
+      +                          SE OF
+    54                           ; THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+    55                           ; 
+    56                           ; 
+    57                           ; Code-generator required, PIC16F877A Definitions
+    58                           ; 
+    59                           ; SFR Addresses
+    60     0004                     fsr             equ	4
+    61     0004                     fsr0            equ	4
+    62     0000                     indf            equ	0
+    63     0000                     indf0           equ	0
+    64     0002                     pc              equ	2
+    65     0002                     pcl             equ	2
+    66     000A                     pclath          equ	10
+    67     0003                     status          equ	3
+    68     0000                     INDF            equ	0	;# 
+    69     0001                     TMR0            equ	1	;# 
+    70     0002                     PCL             equ	2	;# 
+    71     0003                     STATUS          equ	3	;# 
+    72     0004                     FSR             equ	4	;# 
+    73     0005                     PORTA           equ	5	;# 
+    74     0006                     PORTB           equ	6	;# 
+    75     0007                     PORTC           equ	7	;# 
+    76     0008                     PORTD           equ	8	;# 
+    77     0009                     PORTE           equ	9	;# 
+    78     000A                     PCLATH          equ	10	;# 
+    79     000B                     INTCON          equ	11	;# 
+    80     000C                     PIR1            equ	12	;# 
+    81     000D                     PIR2            equ	13	;# 
+    82     000E                     TMR1            equ	14	;# 
+    83     000E                     TMR1L           equ	14	;# 
+    84     000F                     TMR1H           equ	15	;# 
+    85     0010                     T1CON           equ	16	;# 
+    86     0011                     TMR2            equ	17	;# 
+    87     0012                     T2CON           equ	18	;# 
+    88     0013                     SSPBUF          equ	19	;# 
+    89     0014                     SSPCON          equ	20	;# 
+    90     0015                     CCPR1           equ	21	;# 
+    91     0015                     CCPR1L          equ	21	;# 
+    92     0016                     CCPR1H          equ	22	;# 
+    93     0017                     CCP1CON         equ	23	;# 
+    94     0018                     RCSTA           equ	24	;# 
+    95     0019                     TXREG           equ	25	;# 
+    96     001A                     RCREG           equ	26	;# 
+    97     001B                     CCPR2           equ	27	;# 
+    98     001B                     CCPR2L          equ	27	;# 
+    99     001C                     CCPR2H          equ	28	;# 
+   100     001D                     CCP2CON         equ	29	;# 
+   101     001E                     ADRESH          equ	30	;# 
+   102     001F                     ADCON0          equ	31	;# 
+   103     0081                     OPTION_REG      equ	129	;# 
+   104     0085                     TRISA           equ	133	;# 
+   105     0086                     TRISB           equ	134	;# 
+   106     0087                     TRISC           equ	135	;# 
+   107     0088                     TRISD           equ	136	;# 
+   108     0089                     TRISE           equ	137	;# 
+   109     008C                     PIE1            equ	140	;# 
+   110     008D                     PIE2            equ	141	;# 
+   111     008E                     PCON            equ	142	;# 
+   112     0091                     SSPCON2         equ	145	;# 
+   113     0092                     PR2             equ	146	;# 
+   114     0093                     SSPADD          equ	147	;# 
+   115     0094                     SSPSTAT         equ	148	;# 
+   116     0098                     TXSTA           equ	152	;# 
+   117     0099                     SPBRG           equ	153	;# 
+   118     009C                     CMCON           equ	156	;# 
+   119     009D                     CVRCON          equ	157	;# 
+   120     009E                     ADRESL          equ	158	;# 
+   121     009F                     ADCON1          equ	159	;# 
+   122     010C                     EEDATA          equ	268	;# 
+   123     010D                     EEADR           equ	269	;# 
+   124     010E                     EEDATH          equ	270	;# 
+   125     010F                     EEADRH          equ	271	;# 
+   126     018C                     EECON1          equ	396	;# 
+   127     018D                     EECON2          equ	397	;# 
+   128     0000                     INDF            equ	0	;# 
+   129     0001                     TMR0            equ	1	;# 
+   130     0002                     PCL             equ	2	;# 
+   131     0003                     STATUS          equ	3	;# 
+   132     0004                     FSR             equ	4	;# 
+   133     0005                     PORTA           equ	5	;# 
+   134     0006                     PORTB           equ	6	;# 
+   135     0007                     PORTC           equ	7	;# 
+   136     0008                     PORTD           equ	8	;# 
+   137     0009                     PORTE           equ	9	;# 
+   138     000A                     PCLATH          equ	10	;# 
+   139     000B                     INTCON          equ	11	;# 
+   140     000C                     PIR1            equ	12	;# 
+   141     000D                     PIR2            equ	13	;# 
+   142     000E                     TMR1            equ	14	;# 
+   143     000E                     TMR1L           equ	14	;# 
+   144     000F                     TMR1H           equ	15	;# 
+   145     0010                     T1CON           equ	16	;# 
+   146     0011                     TMR2            equ	17	;# 
+   147     0012                     T2CON           equ	18	;# 
+   148     0013                     SSPBUF          equ	19	;# 
+   149     0014                     SSPCON          equ	20	;# 
+   150     0015                     CCPR1           equ	21	;# 
+   151     0015                     CCPR1L          equ	21	;# 
+   152     0016                     CCPR1H          equ	22	;# 
+   153     0017                     CCP1CON         equ	23	;# 
+   154     0018                     RCSTA           equ	24	;# 
+   155     0019                     TXREG           equ	25	;# 
+   156     001A                     RCREG           equ	26	;# 
+   157     001B                     CCPR2           equ	27	;# 
+   158     001B                     CCPR2L          equ	27	;# 
+   159     001C                     CCPR2H          equ	28	;# 
+   160     001D                     CCP2CON         equ	29	;# 
+   161     001E                     ADRESH          equ	30	;# 
+   162     001F                     ADCON0          equ	31	;# 
+   163     0081                     OPTION_REG      equ	129	;# 
+   164     0085                     TRISA           equ	133	;# 
+   165     0086                     TRISB           equ	134	;# 
+   166     0087                     TRISC           equ	135	;# 
+   167     0088                     TRISD           equ	136	;# 
+   168     0089                     TRISE           equ	137	;# 
+   169     008C                     PIE1            equ	140	;# 
+   170     008D                     PIE2            equ	141	;# 
+   171     008E                     PCON            equ	142	;# 
+   172     0091                     SSPCON2         equ	145	;# 
+   173     0092                     PR2             equ	146	;# 
+   174     0093                     SSPADD          equ	147	;# 
+   175     0094                     SSPSTAT         equ	148	;# 
+   176     0098                     TXSTA           equ	152	;# 
+   177     0099                     SPBRG           equ	153	;# 
+   178     009C                     CMCON           equ	156	;# 
+   179     009D                     CVRCON          equ	157	;# 
+   180     009E                     ADRESL          equ	158	;# 
+   181     009F                     ADCON1          equ	159	;# 
+   182     010C                     EEDATA          equ	268	;# 
+   183     010D                     EEADR           equ	269	;# 
+   184     010E                     EEDATH          equ	270	;# 
+   185     010F                     EEADRH          equ	271	;# 
+   186     018C                     EECON1          equ	396	;# 
+   187     018D                     EECON2          equ	397	;# 
+   188     0000                     INDF            equ	0	;# 
+   189     0001                     TMR0            equ	1	;# 
+   190     0002                     PCL             equ	2	;# 
+   191     0003                     STATUS          equ	3	;# 
+   192     0004                     FSR             equ	4	;# 
+   193     0005                     PORTA           equ	5	;# 
+   194     0006                     PORTB           equ	6	;# 
+   195     0007                     PORTC           equ	7	;# 
+   196     0008                     PORTD           equ	8	;# 
+   197     0009                     PORTE           equ	9	;# 
+   198     000A                     PCLATH          equ	10	;# 
+   199     000B                     INTCON          equ	11	;# 
+   200     000C                     PIR1            equ	12	;# 
+   201     000D                     PIR2            equ	13	;# 
+   202     000E                     TMR1            equ	14	;# 
+   203     000E                     TMR1L           equ	14	;# 
+   204     000F                     TMR1H           equ	15	;# 
+   205     0010                     T1CON           equ	16	;# 
+   206     0011                     TMR2            equ	17	;# 
+   207     0012                     T2CON           equ	18	;# 
+   208     0013                     SSPBUF          equ	19	;# 
+   209     0014                     SSPCON          equ	20	;# 
+   210     0015                     CCPR1           equ	21	;# 
+   211     0015                     CCPR1L          equ	21	;# 
+   212     0016                     CCPR1H          equ	22	;# 
+   213     0017                     CCP1CON         equ	23	;# 
+   214     0018                     RCSTA           equ	24	;# 
+   215     0019                     TXREG           equ	25	;# 
+   216     001A                     RCREG           equ	26	;# 
+   217     001B                     CCPR2           equ	27	;# 
+   218     001B                     CCPR2L          equ	27	;# 
+   219     001C                     CCPR2H          equ	28	;# 
+   220     001D                     CCP2CON         equ	29	;# 
+   221     001E                     ADRESH          equ	30	;# 
+   222     001F                     ADCON0          equ	31	;# 
+   223     0081                     OPTION_REG      equ	129	;# 
+   224     0085                     TRISA           equ	133	;# 
+   225     0086                     TRISB           equ	134	;# 
+   226     0087                     TRISC           equ	135	;# 
+   227     0088                     TRISD           equ	136	;# 
+   228     0089                     TRISE           equ	137	;# 
+   229     008C                     PIE1            equ	140	;# 
+   230     008D                     PIE2            equ	141	;# 
+   231     008E                     PCON            equ	142	;# 
+   232     0091                     SSPCON2         equ	145	;# 
+   233     0092                     PR2             equ	146	;# 
+   234     0093                     SSPADD          equ	147	;# 
+   235     0094                     SSPSTAT         equ	148	;# 
+   236     0098                     TXSTA           equ	152	;# 
+   237     0099                     SPBRG           equ	153	;# 
+   238     009C                     CMCON           equ	156	;# 
+   239     009D                     CVRCON          equ	157	;# 
+   240     009E                     ADRESL          equ	158	;# 
+   241     009F                     ADCON1          equ	159	;# 
+   242     010C                     EEDATA          equ	268	;# 
+   243     010D                     EEADR           equ	269	;# 
+   244     010E                     EEDATH          equ	270	;# 
+   245     010F                     EEADRH          equ	271	;# 
+   246     018C                     EECON1          equ	396	;# 
+   247     018D                     EECON2          equ	397	;# 
+   248     0000                     INDF            equ	0	;# 
+   249     0001                     TMR0            equ	1	;# 
+   250     0002                     PCL             equ	2	;# 
+   251     0003                     STATUS          equ	3	;# 
+   252     0004                     FSR             equ	4	;# 
+   253     0005                     PORTA           equ	5	;# 
+   254     0006                     PORTB           equ	6	;# 
+   255     0007                     PORTC           equ	7	;# 
+   256     0008                     PORTD           equ	8	;# 
+   257     0009                     PORTE           equ	9	;# 
+   258     000A                     PCLATH          equ	10	;# 
+   259     000B                     INTCON          equ	11	;# 
+   260     000C                     PIR1            equ	12	;# 
+   261     000D                     PIR2            equ	13	;# 
+   262     000E                     TMR1            equ	14	;# 
+   263     000E                     TMR1L           equ	14	;# 
+   264     000F                     TMR1H           equ	15	;# 
+   265     0010                     T1CON           equ	16	;# 
+   266     0011                     TMR2            equ	17	;# 
+   267     0012                     T2CON           equ	18	;# 
+   268     0013                     SSPBUF          equ	19	;# 
+   269     0014                     SSPCON          equ	20	;# 
+   270     0015                     CCPR1           equ	21	;# 
+   271     0015                     CCPR1L          equ	21	;# 
+   272     0016                     CCPR1H          equ	22	;# 
+   273     0017                     CCP1CON         equ	23	;# 
+   274     0018                     RCSTA           equ	24	;# 
+   275     0019                     TXREG           equ	25	;# 
+   276     001A                     RCREG           equ	26	;# 
+   277     001B                     CCPR2           equ	27	;# 
+   278     001B                     CCPR2L          equ	27	;# 
+   279     001C                     CCPR2H          equ	28	;# 
+   280     001D                     CCP2CON         equ	29	;# 
+   281     001E                     ADRESH          equ	30	;# 
+   282     001F                     ADCON0          equ	31	;# 
+   283     0081                     OPTION_REG      equ	129	;# 
+   284     0085                     TRISA           equ	133	;# 
+   285     0086                     TRISB           equ	134	;# 
+   286     0087                     TRISC           equ	135	;# 
+   287     0088                     TRISD           equ	136	;# 
+   288     0089                     TRISE           equ	137	;# 
+   289     008C                     PIE1            equ	140	;# 
+   290     008D                     PIE2            equ	141	;# 
+   291     008E                     PCON            equ	142	;# 
+   292     0091                     SSPCON2         equ	145	;# 
+   293     0092                     PR2             equ	146	;# 
+   294     0093                     SSPADD          equ	147	;# 
+   295     0094                     SSPSTAT         equ	148	;# 
+   296     0098                     TXSTA           equ	152	;# 
+   297     0099                     SPBRG           equ	153	;# 
+   298     009C                     CMCON           equ	156	;# 
+   299     009D                     CVRCON          equ	157	;# 
+   300     009E                     ADRESL          equ	158	;# 
+   301     009F                     ADCON1          equ	159	;# 
+   302     010C                     EEDATA          equ	268	;# 
+   303     010D                     EEADR           equ	269	;# 
+   304     010E                     EEDATH          equ	270	;# 
+   305     010F                     EEADRH          equ	271	;# 
+   306     018C                     EECON1          equ	396	;# 
+   307     018D                     EECON2          equ	397	;# 
+   308     0000                     INDF            equ	0	;# 
+   309     0001                     TMR0            equ	1	;# 
+   310     0002                     PCL             equ	2	;# 
+   311     0003                     STATUS          equ	3	;# 
+   312     0004                     FSR             equ	4	;# 
+   313     0005                     PORTA           equ	5	;# 
+   314     0006                     PORTB           equ	6	;# 
+   315     0007                     PORTC           equ	7	;# 
+   316     0008                     PORTD           equ	8	;# 
+   317     0009                     PORTE           equ	9	;# 
+   318     000A                     PCLATH          equ	10	;# 
+   319     000B                     INTCON          equ	11	;# 
+   320     000C                     PIR1            equ	12	;# 
+   321     000D                     PIR2            equ	13	;# 
+   322     000E                     TMR1            equ	14	;# 
+   323     000E                     TMR1L           equ	14	;# 
+   324     000F                     TMR1H           equ	15	;# 
+   325     0010                     T1CON           equ	16	;# 
+   326     0011                     TMR2            equ	17	;# 
+   327     0012                     T2CON           equ	18	;# 
+   328     0013                     SSPBUF          equ	19	;# 
+   329     0014                     SSPCON          equ	20	;# 
+   330     0015                     CCPR1           equ	21	;# 
+   331     0015                     CCPR1L          equ	21	;# 
+   332     0016                     CCPR1H          equ	22	;# 
+   333     0017                     CCP1CON         equ	23	;# 
+   334     0018                     RCSTA           equ	24	;# 
+   335     0019                     TXREG           equ	25	;# 
+   336     001A                     RCREG           equ	26	;# 
+   337     001B                     CCPR2           equ	27	;# 
+   338     001B                     CCPR2L          equ	27	;# 
+   339     001C                     CCPR2H          equ	28	;# 
+   340     001D                     CCP2CON         equ	29	;# 
+   341     001E                     ADRESH          equ	30	;# 
+   342     001F                     ADCON0          equ	31	;# 
+   343     0081                     OPTION_REG      equ	129	;# 
+   344     0085                     TRISA           equ	133	;# 
+   345     0086                     TRISB           equ	134	;# 
+   346     0087                     TRISC           equ	135	;# 
+   347     0088                     TRISD           equ	136	;# 
+   348     0089                     TRISE           equ	137	;# 
+   349     008C                     PIE1            equ	140	;# 
+   350     008D                     PIE2            equ	141	;# 
+   351     008E                     PCON            equ	142	;# 
+   352     0091                     SSPCON2         equ	145	;# 
+   353     0092                     PR2             equ	146	;# 
+   354     0093                     SSPADD          equ	147	;# 
+   355     0094                     SSPSTAT         equ	148	;# 
+   356     0098                     TXSTA           equ	152	;# 
+   357     0099                     SPBRG           equ	153	;# 
+   358     009C                     CMCON           equ	156	;# 
+   359     009D                     CVRCON          equ	157	;# 
+   360     009E                     ADRESL          equ	158	;# 
+   361     009F                     ADCON1          equ	159	;# 
+   362     010C                     EEDATA          equ	268	;# 
+   363     010D                     EEADR           equ	269	;# 
+   364     010E                     EEDATH          equ	270	;# 
+   365     010F                     EEADRH          equ	271	;# 
+   366     018C                     EECON1          equ	396	;# 
+   367     018D                     EECON2          equ	397	;# 
+   368                           
+   369                           	psect	idataCOMMON
+   370     026A                     __pidataCOMMON:
+   371                           
+   372                           ;initializer for _hr
+   373     026A  340C               	retlw	12
+   374                           
+   375                           	psect	idataBANK0
+   376     0260                     __pidataBANK0:
+   377                           
+   378                           ;initializer for _digit
+   379     0260  343F               	retlw	63
+   380     0261  3406               	retlw	6
+   381     0262  345B               	retlw	91
+   382     0263  344F               	retlw	79
+   383     0264  3466               	retlw	102
+   384     0265  346D               	retlw	109
+   385     0266  347D               	retlw	125
+   386     0267  3407               	retlw	7
+   387     0268  347F               	retlw	127
+   388     0269  346F               	retlw	111
+   389     0001                     _TMR0           set	1
+   390     0005                     _PORTA          set	5
+   391     0008                     _PORTD          set	8
+   392     005D                     _TMR0IE         set	93
+   393     005A                     _TMR0IF         set	90
+   394     005F                     _GIE            set	95
+   395     005E                     _PEIE           set	94
+   396     0031                     _RB1            set	49
+   397     0085                     _TRISA          set	133
+   398     0088                     _TRISD          set	136
+   399     040B                     _PSA            set	1035
+   400     040D                     _T0CS           set	1037
+   401     0431                     _TRISB1         set	1073
+   402                           
+   403                           	psect	cinit
+   404     000F                     start_initialization:	
+   405                           ; #config settings
+   406                           
+   407     000F                     __initialization:
+   408                           
+   409                           ; Initialize objects allocated to BANK0
+   410     000F  1383               	bcf	3,7	;select IRP bank0
+   411     0010  302A               	movlw	low (__pdataBANK0+10)
+   412     0011  00FD               	movwf	btemp+-1
+   413     0012  3002               	movlw	high __pidataBANK0
+   414     0013  00FE               	movwf	btemp
+   415     0014  3060               	movlw	low __pidataBANK0
+   416     0015  00FF               	movwf	btemp+1
+   417     0016  3020               	movlw	low __pdataBANK0
+   418     0017  0084               	movwf	4
+   419     0018  120A  118A  2227  120A  118A  	fcall	init_ram0
+   420                           
+   421                           ; Initialize objects allocated to COMMON
+   422     001D  120A  118A  226A  120A  118A  	fcall	__pidataCOMMON	;fetch initializer
+   423     0022  00FB               	movwf	__pdataCOMMON& (0+127)
+   424                           
+   425                           ; Clear objects allocated to BANK0
+   426     0023  01AA               	clrf	__pbssBANK0& (0+127)
+   427     0024  01AB               	clrf	(__pbssBANK0+1)& (0+127)
+   428     0025  01AC               	clrf	(__pbssBANK0+2)& (0+127)
+   429     0026  01AD               	clrf	(__pbssBANK0+3)& (0+127)
+   430     0027  01AE               	clrf	(__pbssBANK0+4)& (0+127)
+   431     0028  01AF               	clrf	(__pbssBANK0+5)& (0+127)
+   432     0029  01B0               	clrf	(__pbssBANK0+6)& (0+127)
+   433     002A  01B1               	clrf	(__pbssBANK0+7)& (0+127)
+   434                           
+   435                           ; Clear objects allocated to COMMON
+   436     002B  01FA               	clrf	__pbssCOMMON& (0+127)
+   437     002C                     end_of_initialization:	
+   438                           ;End of C runtime variable initialization code
+   439                           
+   440     002C                     __end_of__initialization:
+   441     002C  0183               	clrf	3
+   442     002D  120A  118A  2830   	ljmp	_main	;jump to C main() function
+   443                           
+   444                           	psect	bssCOMMON
+   445     007A                     __pbssCOMMON:
+   446     007A                     _min:
+   447     007A                     	ds	1
+   448                           
+   449                           	psect	dataCOMMON
+   450     007B                     __pdataCOMMON:
+   451     007B                     _hr:
+   452     007B                     	ds	1
+   453                           
+   454                           	psect	bssBANK0
+   455     002A                     __pbssBANK0:
+   456     002A                     isr@count:
+   457     002A                     	ds	2
+   458     002C                     _flag:
+   459     002C                     	ds	1
+   460     002D                     _sec:
+   461     002D                     	ds	1
+   462     002E                     _ssd:
+   463     002E                     	ds	4
+   464                           
+   465                           	psect	dataBANK0
+   466     0020                     __pdataBANK0:
+   467     0020                     _digit:
+   468     0020                     	ds	10
+   469                           
+   470                           	psect	inittext
+   471     0223                     init_fetch0:	
+   472                           ;	Called with low address in FSR and high address in W
+   473                           
+   474     0223  087E               	movf	btemp,w
+   475     0224  008A               	movwf	10
+   476     0225  087F               	movf	btemp+1,w
+   477     0226  0082               	movwf	2
+   478     0227                     init_ram0:	
+   479                           ;Called with:
+   480                           ;	high address of idata address in btemp 
+   481                           ;	low address of idata address in btemp+1 
+   482                           ;	low address of data in FSR
+   483                           ;	high address + 1 of data in btemp-1
+   484                           
+   485     0227  120A  118A  2223  120A  118A  	fcall	init_fetch0
+   486     022C  0080               	movwf	0
+   487     022D  0A84               	incf	4,f
+   488     022E  0804               	movf	4,w
+   489     022F  067D               	xorwf	btemp+-1,w
+   490     0230  1903               	btfsc	3,2
+   491     0231  3400               	retlw	0
+   492     0232  0AFF               	incf	btemp+1,f
+   493     0233  1903               	btfsc	3,2
+   494     0234  0AFE               	incf	btemp,f
+   495     0235  2A27               	goto	init_ram0
+   496                           
+   497                           	psect	cstackCOMMON
+   498     0070                     __pcstackCOMMON:
+   499     0070                     ?_init_timer0:
+   500     0070                     ?_init_ssd:	
+   501                           ; 1 bytes @ 0x0
+   502                           
+   503     0070                     ?_init_config:	
+   504                           ; 1 bytes @ 0x0
+   505                           
+   506     0070                     ?_main:	
+   507                           ; 1 bytes @ 0x0
+   508                           
+   509     0070                     ?_isr:	
+   510                           ; 1 bytes @ 0x0
+   511                           
+   512     0070                     ??_isr:	
+   513                           ; 1 bytes @ 0x0
+   514                           
+   515                           
+   516                           ; 1 bytes @ 0x0
+   517     0070                     	ds	2
+   518     0072                     ?_display:
+   519     0072                     ?___awdiv:	
+   520                           ; 1 bytes @ 0x2
+   521                           
+   522     0072                     ?___awmod:	
+   523                           ; 2 bytes @ 0x2
+   524                           
+   525     0072                     display@data:	
+   526                           ; 2 bytes @ 0x2
+   527                           
+   528     0072                     ___awdiv@divisor:	
+   529                           ; 1 bytes @ 0x2
+   530                           
+   531     0072                     ___awmod@divisor:	
+   532                           ; 2 bytes @ 0x2
+   533                           
+   534     0072                     ??_init_timer0:	
+   535                           ; 2 bytes @ 0x2
+   536                           
+   537     0072                     ??_init_ssd:	
+   538                           ; 1 bytes @ 0x2
+   539                           
+   540     0072                     ??_init_config:	
+   541                           ; 1 bytes @ 0x2
+   542                           
+   543                           
+   544                           ; 1 bytes @ 0x2
+   545     0072                     	ds	1
+   546     0073                     ??_display:
+   547                           
+   548                           ; 1 bytes @ 0x3
+   549     0073                     	ds	1
+   550     0074                     ___awdiv@dividend:
+   551     0074                     ___awmod@dividend:	
+   552                           ; 2 bytes @ 0x4
+   553                           
+   554                           
+   555                           ; 2 bytes @ 0x4
+   556     0074                     	ds	2
+   557     0076                     ___awdiv@counter:
+   558     0076                     ___awmod@counter:	
+   559                           ; 1 bytes @ 0x6
+   560                           
+   561     0076                     ??___awdiv:	
+   562                           ; 1 bytes @ 0x6
+   563                           
+   564     0076                     ??___awmod:	
+   565                           ; 1 bytes @ 0x6
+   566                           
+   567                           
+   568                           ; 1 bytes @ 0x6
+   569     0076                     	ds	1
+   570     0077                     ___awdiv@sign:
+   571     0077                     ___awmod@sign:	
+   572                           ; 1 bytes @ 0x7
+   573                           
+   574                           
+   575                           ; 1 bytes @ 0x7
+   576     0077                     	ds	1
+   577     0078                     ___awdiv@quotient:
+   578                           
+   579                           ; 2 bytes @ 0x8
+   580     0078                     	ds	2
+   581                           
+   582                           	psect	cstackBANK0
+   583     0032                     __pcstackBANK0:
+   584     0032                     display@wait:
+   585                           
+   586                           ; 4 bytes @ 0x0
+   587     0032                     	ds	4
+   588     0036                     display@digit:
+   589                           
+   590                           ; 1 bytes @ 0x4
+   591     0036                     	ds	1
+   592     0037                     ??_main:
+   593                           
+   594                           ; 1 bytes @ 0x5
+   595     0037                     	ds	2
+   596                           
+   597                           	psect	maintext
+   598     0030                     __pmaintext:	
+   599 ;;
+   600 ;;Main: autosize = 0, tempsize = 2, incstack = 0, save=0
+   601 ;;
+   602 ;; *************** function _main *****************
+   603 ;; Defined at:
+   604 ;;		line 21 in file "main.c"
+   605 ;; Parameters:    Size  Location     Type
+   606 ;;		None
+   607 ;; Auto vars:     Size  Location     Type
+   608 ;;		None
+   609 ;; Return value:  Size  Location     Type
+   610 ;;                  1    wreg      void 
+   611 ;; Registers used:
+   612 ;;		wreg, fsr0l, fsr0h, status,2, status,0, pclath, cstack
+   613 ;; Tracked objects:
+   614 ;;		On entry : B00/0
+   615 ;;		On exit  : 0/0
+   616 ;;		Unchanged: 0/0
+   617 ;; Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+   618 ;;      Params:         0       0       0       0       0
+   619 ;;      Locals:         0       0       0       0       0
+   620 ;;      Temps:          0       2       0       0       0
+   621 ;;      Totals:         0       2       0       0       0
+   622 ;;Total ram usage:        2 bytes
+   623 ;; Hardware stack levels required when called: 3
+   624 ;; This function calls:
+   625 ;;		___awdiv
+   626 ;;		___awmod
+   627 ;;		_display
+   628 ;;		_init_config
+   629 ;;		_init_ssd
+   630 ;; This function is called by:
+   631 ;;		Startup code after reset
+   632 ;; This function uses a non-reentrant model
+   633 ;;
+   634                           
+   635     0030                     _main:	
+   636                           ;psect for function _main
+   637                           
+   638     0030                     l984:	
+   639                           ;incstack = 0
+   640                           ; Regs used in _main: [wreg-fsr0h+status,2+status,0+pclath+cstack]
+   641                           
+   642                           
+   643                           ;main.c: 23:         if(min == 60){
+   644     0030  120A  118A  2245  120A  118A  	fcall	_init_config
+   645     0035                     l986:
+   646                           
+   647                           ;main.c: 24:             hr++;
+   648     0035  120A  118A  2236  120A  118A  	fcall	_init_ssd
+   649     003A                     l988:
+   650                           
+   651                           ;main.c: 26:         };main.c: 27:         if(hr > 23){
+   652     003A  303C               	movlw	60
+   653     003B  1283               	bcf	3,5	;RP0=0, select bank0
+   654     003C  1303               	bcf	3,6	;RP1=0, select bank0
+   655     003D  062D               	xorwf	_sec,w
+   656     003E  1D03               	btfss	3,2
+   657     003F  2841               	goto	u651
+   658     0040  2842               	goto	u650
+   659     0041                     u651:
+   660     0041  2845               	goto	l994
+   661     0042                     u650:
+   662     0042                     l990:
+   663                           
+   664                           ;main.c: 28:             hr = 0;
+   665     0042  3001               	movlw	1
+   666     0043  07FA               	addwf	_min,f
+   667     0044                     l992:
+   668                           
+   669                           ;main.c: 29:         }
+   670     0044  01AD               	clrf	_sec
+   671     0045                     l994:
+   672                           
+   673                           ;main.c: 31:         ssd[0] = digit[hr/10];
+   674     0045  303C               	movlw	60
+   675     0046  067A               	xorwf	_min,w
+   676     0047  1D03               	btfss	3,2
+   677     0048  284A               	goto	u661
+   678     0049  284B               	goto	u660
+   679     004A                     u661:
+   680     004A  284E               	goto	l1000
+   681     004B                     u660:
+   682     004B                     l996:
+   683                           
+   684                           ;main.c: 32:         if(flag)
+   685     004B  3001               	movlw	1
+   686     004C  07FB               	addwf	_hr,f
+   687     004D                     l998:
+   688                           
+   689                           ;main.c: 33:            ssd[1] = digit[hr%10]|0X80;
+   690     004D  01FA               	clrf	_min
+   691     004E                     l1000:
+   692                           
+   693                           ;main.c: 35:             ssd[1] = digit[hr%10];
+   694     004E  3018               	movlw	24
+   695     004F  027B               	subwf	_hr,w
+   696     0050  1C03               	skipc
+   697     0051  2853               	goto	u671
+   698     0052  2854               	goto	u670
+   699     0053                     u671:
+   700     0053  2855               	goto	l1004
+   701     0054                     u670:
+   702     0054                     l1002:
+   703                           
+   704                           ;main.c: 36:         ssd[2] = digit[min/10];
+   705     0054  01FB               	clrf	_hr
+   706     0055                     l1004:
+   707                           
+   708                           ;main.c: 39:         display(ssd);
+   709     0055  300A               	movlw	10
+   710     0056  00F2               	movwf	___awdiv@divisor
+   711     0057  3000               	movlw	0
+   712     0058  00F3               	movwf	___awdiv@divisor+1
+   713     0059  087B               	movf	_hr,w
+   714     005A  00B7               	movwf	??_main
+   715     005B  01B8               	clrf	??_main+1
+   716     005C  0837               	movf	??_main,w
+   717     005D  00F4               	movwf	___awdiv@dividend
+   718     005E  0838               	movf	??_main+1,w
+   719     005F  00F5               	movwf	___awdiv@dividend+1
+   720     0060  120A  118A  20DF  120A  118A  	fcall	___awdiv
+   721     0065  0872               	movf	?___awdiv,w
+   722     0066  3E20               	addlw	(low (_digit| 0))& (0+255)
+   723     0067  0084               	movwf	4
+   724     0068  1383               	bcf	3,7	;select IRP bank0
+   725     0069  0800               	movf	0,w
+   726     006A  1283               	bcf	3,5	;RP0=0, select bank0
+   727     006B  1303               	bcf	3,6	;RP1=0, select bank0
+   728     006C  00AE               	movwf	_ssd
+   729     006D                     l1006:
+   730                           
+   731                           ;main.c: 40: 
+   732     006D  082C               	movf	_flag,w
+   733     006E  1903               	btfsc	3,2
+   734     006F  2871               	goto	u681
+   735     0070  2872               	goto	u680
+   736     0071                     u681:
+   737     0071  288C               	goto	l1010
+   738     0072                     u680:
+   739     0072                     l1008:
+   740                           
+   741                           ;main.c: 41:      }
+   742     0072  300A               	movlw	10
+   743     0073  00F2               	movwf	___awmod@divisor
+   744     0074  3000               	movlw	0
+   745     0075  00F3               	movwf	___awmod@divisor+1
+   746     0076  087B               	movf	_hr,w
+   747     0077  00B7               	movwf	??_main
+   748     0078  01B8               	clrf	??_main+1
+   749     0079  0837               	movf	??_main,w
+   750     007A  00F4               	movwf	___awmod@dividend
+   751     007B  0838               	movf	??_main+1,w
+   752     007C  00F5               	movwf	___awmod@dividend+1
+   753     007D  120A  118A  2199  120A  118A  	fcall	___awmod
+   754     0082  0872               	movf	?___awmod,w
+   755     0083  3E20               	addlw	(low (_digit| 0))& (0+255)
+   756     0084  0084               	movwf	4
+   757     0085  1383               	bcf	3,7	;select IRP bank0
+   758     0086  0800               	movf	0,w
+   759     0087  3880               	iorlw	128
+   760     0088  1283               	bcf	3,5	;RP0=0, select bank0
+   761     0089  1303               	bcf	3,6	;RP1=0, select bank0
+   762     008A  00AF               	movwf	_ssd+1
+   763     008B  28A4               	goto	l58
+   764     008C                     l1010:
+   765     008C  300A               	movlw	10
+   766     008D  00F2               	movwf	___awmod@divisor
+   767     008E  3000               	movlw	0
+   768     008F  00F3               	movwf	___awmod@divisor+1
+   769     0090  087B               	movf	_hr,w
+   770     0091  00B7               	movwf	??_main
+   771     0092  01B8               	clrf	??_main+1
+   772     0093  0837               	movf	??_main,w
+   773     0094  00F4               	movwf	___awmod@dividend
+   774     0095  0838               	movf	??_main+1,w
+   775     0096  00F5               	movwf	___awmod@dividend+1
+   776     0097  120A  118A  2199  120A  118A  	fcall	___awmod
+   777     009C  0872               	movf	?___awmod,w
+   778     009D  3E20               	addlw	(low (_digit| 0))& (0+255)
+   779     009E  0084               	movwf	4
+   780     009F  1383               	bcf	3,7	;select IRP bank0
+   781     00A0  0800               	movf	0,w
+   782     00A1  1283               	bcf	3,5	;RP0=0, select bank0
+   783     00A2  1303               	bcf	3,6	;RP1=0, select bank0
+   784     00A3  00AF               	movwf	_ssd+1
+   785     00A4                     l58:
+   786     00A4  300A               	movlw	10
+   787     00A5  00F2               	movwf	___awdiv@divisor
+   788     00A6  3000               	movlw	0
+   789     00A7  00F3               	movwf	___awdiv@divisor+1
+   790     00A8  087A               	movf	_min,w
+   791     00A9  00B7               	movwf	??_main
+   792     00AA  01B8               	clrf	??_main+1
+   793     00AB  0837               	movf	??_main,w
+   794     00AC  00F4               	movwf	___awdiv@dividend
+   795     00AD  0838               	movf	??_main+1,w
+   796     00AE  00F5               	movwf	___awdiv@dividend+1
+   797     00AF  120A  118A  20DF  120A  118A  	fcall	___awdiv
+   798     00B4  0872               	movf	?___awdiv,w
+   799     00B5  3E20               	addlw	(low (_digit| 0))& (0+255)
+   800     00B6  0084               	movwf	4
+   801     00B7  1383               	bcf	3,7	;select IRP bank0
+   802     00B8  0800               	movf	0,w
+   803     00B9  1283               	bcf	3,5	;RP0=0, select bank0
+   804     00BA  1303               	bcf	3,6	;RP1=0, select bank0
+   805     00BB  00B0               	movwf	_ssd+2
+   806     00BC  300A               	movlw	10
+   807     00BD  00F2               	movwf	___awmod@divisor
+   808     00BE  3000               	movlw	0
+   809     00BF  00F3               	movwf	___awmod@divisor+1
+   810     00C0  087A               	movf	_min,w
+   811     00C1  00B7               	movwf	??_main
+   812     00C2  01B8               	clrf	??_main+1
+   813     00C3  0837               	movf	??_main,w
+   814     00C4  00F4               	movwf	___awmod@dividend
+   815     00C5  0838               	movf	??_main+1,w
+   816     00C6  00F5               	movwf	___awmod@dividend+1
+   817     00C7  120A  118A  2199  120A  118A  	fcall	___awmod
+   818     00CC  0872               	movf	?___awmod,w
+   819     00CD  3E20               	addlw	(low (_digit| 0))& (0+255)
+   820     00CE  0084               	movwf	4
+   821     00CF  1383               	bcf	3,7	;select IRP bank0
+   822     00D0  0800               	movf	0,w
+   823     00D1  1283               	bcf	3,5	;RP0=0, select bank0
+   824     00D2  1303               	bcf	3,6	;RP1=0, select bank0
+   825     00D3  00B1               	movwf	_ssd+3
+   826     00D4  302E               	movlw	(low (_ssd| 0))& (0+255)
+   827     00D5  00F2               	movwf	display@data
+   828     00D6  120A  118A  2142  120A  118A  	fcall	_display
+   829     00DB  283A               	goto	l988
+   830     00DC  120A  118A  280C   	ljmp	start
+   831     00DF                     __end_of_main:
+   832                           
+   833                           	psect	text1
+   834     0236                     __ptext1:	
+   835 ;; *************** function _init_ssd *****************
+   836 ;; Defined at:
+   837 ;;		line 4 in file "ssd.c"
+   838 ;; Parameters:    Size  Location     Type
+   839 ;;		None
+   840 ;; Auto vars:     Size  Location     Type
+   841 ;;		None
+   842 ;; Return value:  Size  Location     Type
+   843 ;;                  1    wreg      void 
+   844 ;; Registers used:
+   845 ;;		wreg, status,2, status,0
+   846 ;; Tracked objects:
+   847 ;;		On entry : 0/0
+   848 ;;		On exit  : 0/0
+   849 ;;		Unchanged: 0/0
+   850 ;; Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+   851 ;;      Params:         0       0       0       0       0
+   852 ;;      Locals:         0       0       0       0       0
+   853 ;;      Temps:          0       0       0       0       0
+   854 ;;      Totals:         0       0       0       0       0
+   855 ;;Total ram usage:        0 bytes
+   856 ;; Hardware stack levels used: 1
+   857 ;; Hardware stack levels required when called: 1
+   858 ;; This function calls:
+   859 ;;		Nothing
+   860 ;; This function is called by:
+   861 ;;		_main
+   862 ;; This function uses a non-reentrant model
+   863 ;;
+   864                           
+   865     0236                     _init_ssd:	
+   866                           ;psect for function _init_ssd
+   867                           
+   868     0236                     l804:	
+   869                           ;incstack = 0
+   870                           ; Regs used in _init_ssd: [wreg+status,2+status,0]
+   871                           
+   872                           
+   873                           ;ssd.c: 8:     TRISD = 0x00;
+   874     0236  1683               	bsf	3,5	;RP0=1, select bank1
+   875     0237  1303               	bcf	3,6	;RP1=0, select bank1
+   876     0238  0188               	clrf	8	;volatile
+   877                           
+   878                           ;ssd.c: 9:     PORTD = 0x00;
+   879     0239  1283               	bcf	3,5	;RP0=0, select bank0
+   880     023A  1303               	bcf	3,6	;RP1=0, select bank0
+   881     023B  0188               	clrf	8	;volatile
+   882     023C                     l806:
+   883                           
+   884                           ;ssd.c: 11:     TRISA &= 0xC3;
+   885     023C  30C3               	movlw	195
+   886     023D  1683               	bsf	3,5	;RP0=1, select bank1
+   887     023E  1303               	bcf	3,6	;RP1=0, select bank1
+   888     023F  0585               	andwf	5,f	;volatile
+   889     0240                     l808:
+   890                           
+   891                           ;ssd.c: 12:     PORTA &= 0xC3;
+   892     0240  30C3               	movlw	195
+   893     0241  1283               	bcf	3,5	;RP0=0, select bank0
+   894     0242  1303               	bcf	3,6	;RP1=0, select bank0
+   895     0243  0585               	andwf	5,f	;volatile
+   896     0244                     l11:
+   897     0244  0008               	return
+   898     0245                     __end_of_init_ssd:
+   899                           
+   900                           	psect	text2
+   901     0245                     __ptext2:	
+   902 ;; *************** function _init_config *****************
+   903 ;; Defined at:
+   904 ;;		line 13 in file "main.c"
+   905 ;; Parameters:    Size  Location     Type
+   906 ;;		None
+   907 ;; Auto vars:     Size  Location     Type
+   908 ;;		None
+   909 ;; Return value:  Size  Location     Type
+   910 ;;                  1    wreg      void 
+   911 ;; Registers used:
+   912 ;;		status,2, status,0, pclath, cstack
+   913 ;; Tracked objects:
+   914 ;;		On entry : 0/0
+   915 ;;		On exit  : 0/0
+   916 ;;		Unchanged: 0/0
+   917 ;; Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+   918 ;;      Params:         0       0       0       0       0
+   919 ;;      Locals:         0       0       0       0       0
+   920 ;;      Temps:          0       0       0       0       0
+   921 ;;      Totals:         0       0       0       0       0
+   922 ;;Total ram usage:        0 bytes
+   923 ;; Hardware stack levels used: 1
+   924 ;; Hardware stack levels required when called: 2
+   925 ;; This function calls:
+   926 ;;		_init_timer0
+   927 ;; This function is called by:
+   928 ;;		_main
+   929 ;; This function uses a non-reentrant model
+   930 ;;
+   931                           
+   932     0245                     _init_config:	
+   933                           ;psect for function _init_config
+   934                           
+   935     0245                     l828:	
+   936                           ;incstack = 0
+   937                           ; Regs used in _init_config: [status,2+status,0+pclath+cstack]
+   938                           
+   939                           
+   940                           ;main.c: 14: {
+   941     0245  1683               	bsf	3,5	;RP0=1, select bank1
+   942     0246  1303               	bcf	3,6	;RP1=0, select bank1
+   943     0247  1086               	bcf	6,1	;volatile
+   944                           
+   945                           ;main.c: 15:     init_config();
+   946     0248  1283               	bcf	3,5	;RP0=0, select bank0
+   947     0249  1303               	bcf	3,6	;RP1=0, select bank0
+   948     024A  1086               	bcf	6,1	;volatile
+   949     024B                     l830:
+   950                           
+   951                           ;main.c: 17:     while(1)
+   952     024B  120A  118A  2253  120A  118A  	fcall	_init_timer0
+   953     0250                     l832:
+   954                           
+   955                           ;main.c: 18:     {
+   956     0250  170B               	bsf	11,6	;volatile
+   957     0251                     l834:
+   958                           
+   959                           ;main.c: 19:         if(sec == 60){
+   960     0251  178B               	bsf	11,7	;volatile
+   961     0252                     l48:
+   962     0252  0008               	return
+   963     0253                     __end_of_init_config:
+   964                           
+   965                           	psect	text3
+   966     0253                     __ptext3:	
+   967 ;; *************** function _init_timer0 *****************
+   968 ;; Defined at:
+   969 ;;		line 4 in file "external_interrupt.c"
+   970 ;; Parameters:    Size  Location     Type
+   971 ;;		None
+   972 ;; Auto vars:     Size  Location     Type
+   973 ;;		None
+   974 ;; Return value:  Size  Location     Type
+   975 ;;                  1    wreg      void 
+   976 ;; Registers used:
+   977 ;;		None
+   978 ;; Tracked objects:
+   979 ;;		On entry : 0/0
+   980 ;;		On exit  : 0/0
+   981 ;;		Unchanged: 0/0
+   982 ;; Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+   983 ;;      Params:         0       0       0       0       0
+   984 ;;      Locals:         0       0       0       0       0
+   985 ;;      Temps:          0       0       0       0       0
+   986 ;;      Totals:         0       0       0       0       0
+   987 ;;Total ram usage:        0 bytes
+   988 ;; Hardware stack levels used: 1
+   989 ;; Hardware stack levels required when called: 1
+   990 ;; This function calls:
+   991 ;;		Nothing
+   992 ;; This function is called by:
+   993 ;;		_init_config
+   994 ;; This function uses a non-reentrant model
+   995 ;;
+   996                           
+   997     0253                     _init_timer0:	
+   998                           ;psect for function _init_timer0
+   999                           
+  1000     0253                     l802:	
+  1001                           ;incstack = 0
+  1002                           ; Regs used in _init_timer0: []
+  1003                           
+  1004                           
+  1005                           ;external_interrupt.c: 6:     T0CS = 0;
+  1006     0253  1683               	bsf	3,5	;RP0=1, select bank1
+  1007     0254  1303               	bcf	3,6	;RP1=0, select bank1
+  1008     0255  1281               	bcf	1,5	;volatile
+  1009                           
+  1010                           ;external_interrupt.c: 8:     TMR0 = 6;
+  1011     0256  3006               	movlw	6
+  1012     0257  1283               	bcf	3,5	;RP0=0, select bank0
+  1013     0258  1303               	bcf	3,6	;RP1=0, select bank0
+  1014     0259  0081               	movwf	1	;volatile
+  1015                           
+  1016                           ;external_interrupt.c: 9:     PSA = 1;
+  1017     025A  1683               	bsf	3,5	;RP0=1, select bank1
+  1018     025B  1303               	bcf	3,6	;RP1=0, select bank1
+  1019     025C  1581               	bsf	1,3	;volatile
+  1020                           
+  1021                           ;external_interrupt.c: 11:     TMR0IF = 0;
+  1022     025D  110B               	bcf	11,2	;volatile
+  1023                           
+  1024                           ;external_interrupt.c: 12:     TMR0IE = 1;
+  1025     025E  168B               	bsf	11,5	;volatile
+  1026     025F                     l74:
+  1027     025F  0008               	return
+  1028     0260                     __end_of_init_timer0:
+  1029                           
+  1030                           	psect	text4
+  1031     0142                     __ptext4:	
+  1032 ;; *************** function _display *****************
+  1033 ;; Defined at:
+  1034 ;;		line 16 in file "ssd.c"
+  1035 ;; Parameters:    Size  Location     Type
+  1036 ;;  data            1    2[COMMON] PTR unsigned char 
+  1037 ;;		 -> ssd(4), 
+  1038 ;; Auto vars:     Size  Location     Type
+  1039 ;;  wait            4    0[BANK0 ] unsigned long 
+  1040 ;;  digit           1    4[BANK0 ] unsigned char 
+  1041 ;; Return value:  Size  Location     Type
+  1042 ;;                  1    wreg      void 
+  1043 ;; Registers used:
+  1044 ;;		wreg, fsr0l, fsr0h, status,2, status,0
+  1045 ;; Tracked objects:
+  1046 ;;		On entry : 0/0
+  1047 ;;		On exit  : 0/0
+  1048 ;;		Unchanged: 0/0
+  1049 ;; Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+  1050 ;;      Params:         1       0       0       0       0
+  1051 ;;      Locals:         0       5       0       0       0
+  1052 ;;      Temps:          4       0       0       0       0
+  1053 ;;      Totals:         5       5       0       0       0
+  1054 ;;Total ram usage:       10 bytes
+  1055 ;; Hardware stack levels used: 1
+  1056 ;; Hardware stack levels required when called: 1
+  1057 ;; This function calls:
+  1058 ;;		Nothing
+  1059 ;; This function is called by:
+  1060 ;;		_main
+  1061 ;; This function uses a non-reentrant model
+  1062 ;;
+  1063                           
+  1064     0142                     _display:	
+  1065                           ;psect for function _display
+  1066                           
+  1067     0142                     l966:	
+  1068                           ;incstack = 0
+  1069                           ; Regs used in _display: [wreg-fsr0h+status,2+status,0]
+  1070                           
+  1071                           
+  1072                           ;ssd.c: 16: void display(unsigned char data[]);ssd.c: 17: {;ssd.c: 18:     unsigned char
+      +                           digit;;ssd.c: 20:     for (digit = 0; digit < 4; digit++)
+  1073     0142  1283               	bcf	3,5	;RP0=0, select bank0
+  1074     0143  1303               	bcf	3,6	;RP1=0, select bank0
+  1075     0144  01B6               	clrf	display@digit
+  1076     0145                     l972:
+  1077                           
+  1078                           ;ssd.c: 21:     {;ssd.c: 22:         PORTA = (PORTA & 0xC3) | (0x04 << digit);
+  1079     0145  3004               	movlw	4
+  1080     0146  00F3               	movwf	??_display
+  1081     0147  0A36               	incf	display@digit,w
+  1082     0148  294B               	goto	u614
+  1083     0149                     u615:
+  1084     0149  1003               	clrc
+  1085     014A  0DF3               	rlf	??_display,f
+  1086     014B                     u614:
+  1087     014B  3EFF               	addlw	-1
+  1088     014C  1D03               	skipz
+  1089     014D  2949               	goto	u615
+  1090     014E  0805               	movf	5,w	;volatile
+  1091     014F  39C3               	andlw	195
+  1092     0150  0473               	iorwf	??_display,w
+  1093     0151  0085               	movwf	5	;volatile
+  1094     0152                     l974:
+  1095                           
+  1096                           ;ssd.c: 23:         PORTD = data[digit];
+  1097     0152  0836               	movf	display@digit,w
+  1098     0153  0772               	addwf	display@data,w
+  1099     0154  00F3               	movwf	??_display
+  1100     0155  0873               	movf	??_display,w
+  1101     0156  0084               	movwf	4
+  1102     0157  1383               	bcf	3,7	;select IRP bank0
+  1103     0158  0800               	movf	0,w
+  1104     0159  0088               	movwf	8	;volatile
+  1105     015A                     l976:
+  1106                           
+  1107                           ;ssd.c: 25:        for (unsigned long int wait = 400; wait--; );
+  1108     015A  3000               	movlw	0
+  1109     015B  00B5               	movwf	display@wait+3
+  1110     015C  3000               	movlw	0
+  1111     015D  00B4               	movwf	display@wait+2
+  1112     015E  3001               	movlw	1
+  1113     015F  00B3               	movwf	display@wait+1
+  1114     0160  3090               	movlw	144
+  1115     0161  00B2               	movwf	display@wait
+  1116     0162                     l978:
+  1117     0162  3001               	movlw	1
+  1118     0163  00F3               	movwf	??_display
+  1119     0164  3000               	movlw	0
+  1120     0165  00F4               	movwf	??_display+1
+  1121     0166  3000               	movlw	0
+  1122     0167  00F5               	movwf	??_display+2
+  1123     0168  3000               	movlw	0
+  1124     0169  00F6               	movwf	??_display+3
+  1125     016A  0873               	movf	??_display,w
+  1126     016B  1283               	bcf	3,5	;RP0=0, select bank0
+  1127     016C  1303               	bcf	3,6	;RP1=0, select bank0
+  1128     016D  02B2               	subwf	display@wait,f
+  1129     016E  0874               	movf	??_display+1,w
+  1130     016F  1C03               	skipc
+  1131     0170  0F74               	incfsz	??_display+1,w
+  1132     0171  2973               	goto	u625
+  1133     0172  2974               	goto	u626
+  1134     0173                     u625:
+  1135     0173  02B3               	subwf	display@wait+1,f
+  1136     0174                     u626:
+  1137     0174  0875               	movf	??_display+2,w
+  1138     0175  1C03               	skipc
+  1139     0176  0F75               	incfsz	??_display+2,w
+  1140     0177  2979               	goto	u627
+  1141     0178  297A               	goto	u628
+  1142     0179                     u627:
+  1143     0179  02B4               	subwf	display@wait+2,f
+  1144     017A                     u628:
+  1145     017A  0876               	movf	??_display+3,w
+  1146     017B  1C03               	skipc
+  1147     017C  0F76               	incfsz	??_display+3,w
+  1148     017D  297F               	goto	u629
+  1149     017E  2980               	goto	u620
+  1150     017F                     u629:
+  1151     017F  02B5               	subwf	display@wait+3,f
+  1152     0180                     u620:
+  1153     0180  0A32               	incf	display@wait,w
+  1154     0181  1D03               	skipz
+  1155     0182  298D               	goto	u631
+  1156     0183  0A33               	incf	display@wait+1,w
+  1157     0184  1D03               	skipz
+  1158     0185  298D               	goto	u631
+  1159     0186  0A34               	incf	display@wait+2,w
+  1160     0187  1D03               	skipz
+  1161     0188  298D               	goto	u631
+  1162     0189  0A35               	incf	display@wait+3,w
+  1163     018A  1D03               	btfss	3,2
+  1164     018B  298D               	goto	u631
+  1165     018C  298E               	goto	u630
+  1166     018D                     u631:
+  1167     018D  2962               	goto	l978
+  1168     018E                     u630:
+  1169     018E                     l980:
+  1170                           
+  1171                           ;ssd.c: 26:     }
+  1172     018E  3001               	movlw	1
+  1173     018F  1283               	bcf	3,5	;RP0=0, select bank0
+  1174     0190  1303               	bcf	3,6	;RP1=0, select bank0
+  1175     0191  07B6               	addwf	display@digit,f
+  1176     0192                     l982:
+  1177     0192  3004               	movlw	4
+  1178     0193  0236               	subwf	display@digit,w
+  1179     0194  1C03               	skipc
+  1180     0195  2997               	goto	u641
+  1181     0196  2998               	goto	u640
+  1182     0197                     u641:
+  1183     0197  2945               	goto	l972
+  1184     0198                     u640:
+  1185     0198                     l19:
+  1186     0198  0008               	return
+  1187     0199                     __end_of_display:
+  1188                           
+  1189                           	psect	text5
+  1190     0199                     __ptext5:	
+  1191 ;; *************** function ___awmod *****************
+  1192 ;; Defined at:
+  1193 ;;		line 5 in file "C:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\awmod.c"
+  1194 ;; Parameters:    Size  Location     Type
+  1195 ;;  divisor         2    2[COMMON] int 
+  1196 ;;  dividend        2    4[COMMON] int 
+  1197 ;; Auto vars:     Size  Location     Type
+  1198 ;;  sign            1    7[COMMON] unsigned char 
+  1199 ;;  counter         1    6[COMMON] unsigned char 
+  1200 ;; Return value:  Size  Location     Type
+  1201 ;;                  2    2[COMMON] int 
+  1202 ;; Registers used:
+  1203 ;;		wreg, status,2, status,0
+  1204 ;; Tracked objects:
+  1205 ;;		On entry : 0/0
+  1206 ;;		On exit  : 0/0
+  1207 ;;		Unchanged: 0/0
+  1208 ;; Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+  1209 ;;      Params:         4       0       0       0       0
+  1210 ;;      Locals:         2       0       0       0       0
+  1211 ;;      Temps:          0       0       0       0       0
+  1212 ;;      Totals:         6       0       0       0       0
+  1213 ;;Total ram usage:        6 bytes
+  1214 ;; Hardware stack levels used: 1
+  1215 ;; Hardware stack levels required when called: 1
+  1216 ;; This function calls:
+  1217 ;;		Nothing
+  1218 ;; This function is called by:
+  1219 ;;		_main
+  1220 ;; This function uses a non-reentrant model
+  1221 ;;
+  1222                           
+  1223     0199                     ___awmod:	
+  1224                           ;psect for function ___awmod
+  1225                           
+  1226     0199                     l880:	
+  1227                           ;incstack = 0
+  1228                           ; Regs used in ___awmod: [wreg+status,2+status,0]
+  1229                           
+  1230     0199  01F7               	clrf	___awmod@sign
+  1231     019A                     l882:
+  1232     019A  1FF5               	btfss	___awmod@dividend+1,7
+  1233     019B  299D               	goto	u451
+  1234     019C  299E               	goto	u450
+  1235     019D                     u451:
+  1236     019D  29A5               	goto	l888
+  1237     019E                     u450:
+  1238     019E                     l884:
+  1239     019E  09F4               	comf	___awmod@dividend,f
+  1240     019F  09F5               	comf	___awmod@dividend+1,f
+  1241     01A0  0AF4               	incf	___awmod@dividend,f
+  1242     01A1  1903               	skipnz
+  1243     01A2  0AF5               	incf	___awmod@dividend+1,f
+  1244     01A3                     l886:
+  1245     01A3  3001               	movlw	1
+  1246     01A4  00F7               	movwf	___awmod@sign
+  1247     01A5                     l888:
+  1248     01A5  1FF3               	btfss	___awmod@divisor+1,7
+  1249     01A6  29A8               	goto	u461
+  1250     01A7  29A9               	goto	u460
+  1251     01A8                     u461:
+  1252     01A8  29AE               	goto	l892
+  1253     01A9                     u460:
+  1254     01A9                     l890:
+  1255     01A9  09F2               	comf	___awmod@divisor,f
+  1256     01AA  09F3               	comf	___awmod@divisor+1,f
+  1257     01AB  0AF2               	incf	___awmod@divisor,f
+  1258     01AC  1903               	skipnz
+  1259     01AD  0AF3               	incf	___awmod@divisor+1,f
+  1260     01AE                     l892:
+  1261     01AE  0872               	movf	___awmod@divisor,w
+  1262     01AF  0473               	iorwf	___awmod@divisor+1,w
+  1263     01B0  1903               	btfsc	3,2
+  1264     01B1  29B3               	goto	u471
+  1265     01B2  29B4               	goto	u470
+  1266     01B3                     u471:
+  1267     01B3  29E1               	goto	l910
+  1268     01B4                     u470:
+  1269     01B4                     l894:
+  1270     01B4  3001               	movlw	1
+  1271     01B5  00F6               	movwf	___awmod@counter
+  1272     01B6  29C0               	goto	l900
+  1273     01B7                     l896:
+  1274     01B7  3001               	movlw	1
+  1275     01B8                     u485:
+  1276     01B8  1003               	clrc
+  1277     01B9  0DF2               	rlf	___awmod@divisor,f
+  1278     01BA  0DF3               	rlf	___awmod@divisor+1,f
+  1279     01BB  3EFF               	addlw	-1
+  1280     01BC  1D03               	skipz
+  1281     01BD  29B8               	goto	u485
+  1282     01BE                     l898:
+  1283     01BE  3001               	movlw	1
+  1284     01BF  07F6               	addwf	___awmod@counter,f
+  1285     01C0                     l900:
+  1286     01C0  1FF3               	btfss	___awmod@divisor+1,7
+  1287     01C1  29C3               	goto	u491
+  1288     01C2  29C4               	goto	u490
+  1289     01C3                     u491:
+  1290     01C3  29B7               	goto	l896
+  1291     01C4                     u490:
+  1292     01C4                     l902:
+  1293     01C4  0873               	movf	___awmod@divisor+1,w
+  1294     01C5  0275               	subwf	___awmod@dividend+1,w
+  1295     01C6  1D03               	skipz
+  1296     01C7  29CA               	goto	u505
+  1297     01C8  0872               	movf	___awmod@divisor,w
+  1298     01C9  0274               	subwf	___awmod@dividend,w
+  1299     01CA                     u505:
+  1300     01CA  1C03               	skipc
+  1301     01CB  29CD               	goto	u501
+  1302     01CC  29CE               	goto	u500
+  1303     01CD                     u501:
+  1304     01CD  29D4               	goto	l906
+  1305     01CE                     u500:
+  1306     01CE                     l904:
+  1307     01CE  0872               	movf	___awmod@divisor,w
+  1308     01CF  02F4               	subwf	___awmod@dividend,f
+  1309     01D0  0873               	movf	___awmod@divisor+1,w
+  1310     01D1  1C03               	skipc
+  1311     01D2  03F5               	decf	___awmod@dividend+1,f
+  1312     01D3  02F5               	subwf	___awmod@dividend+1,f
+  1313     01D4                     l906:
+  1314     01D4  3001               	movlw	1
+  1315     01D5                     u515:
+  1316     01D5  1003               	clrc
+  1317     01D6  0CF3               	rrf	___awmod@divisor+1,f
+  1318     01D7  0CF2               	rrf	___awmod@divisor,f
+  1319     01D8  3EFF               	addlw	-1
+  1320     01D9  1D03               	skipz
+  1321     01DA  29D5               	goto	u515
+  1322     01DB                     l908:
+  1323     01DB  3001               	movlw	1
+  1324     01DC  02F6               	subwf	___awmod@counter,f
+  1325     01DD  1D03               	btfss	3,2
+  1326     01DE  29E0               	goto	u521
+  1327     01DF  29E1               	goto	u520
+  1328     01E0                     u521:
+  1329     01E0  29C4               	goto	l902
+  1330     01E1                     u520:
+  1331     01E1                     l910:
+  1332     01E1  0877               	movf	___awmod@sign,w
+  1333     01E2  1903               	btfsc	3,2
+  1334     01E3  29E5               	goto	u531
+  1335     01E4  29E6               	goto	u530
+  1336     01E5                     u531:
+  1337     01E5  29EB               	goto	l914
+  1338     01E6                     u530:
+  1339     01E6                     l912:
+  1340     01E6  09F4               	comf	___awmod@dividend,f
+  1341     01E7  09F5               	comf	___awmod@dividend+1,f
+  1342     01E8  0AF4               	incf	___awmod@dividend,f
+  1343     01E9  1903               	skipnz
+  1344     01EA  0AF5               	incf	___awmod@dividend+1,f
+  1345     01EB                     l914:
+  1346     01EB  0875               	movf	___awmod@dividend+1,w
+  1347     01EC  00F3               	movwf	?___awmod+1
+  1348     01ED  0874               	movf	___awmod@dividend,w
+  1349     01EE  00F2               	movwf	?___awmod
+  1350     01EF                     l346:
+  1351     01EF  0008               	return
+  1352     01F0                     __end_of___awmod:
+  1353                           
+  1354                           	psect	text6
+  1355     00DF                     __ptext6:	
+  1356 ;; *************** function ___awdiv *****************
+  1357 ;; Defined at:
+  1358 ;;		line 5 in file "C:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\awdiv.c"
+  1359 ;; Parameters:    Size  Location     Type
+  1360 ;;  divisor         2    2[COMMON] int 
+  1361 ;;  dividend        2    4[COMMON] int 
+  1362 ;; Auto vars:     Size  Location     Type
+  1363 ;;  quotient        2    8[COMMON] int 
+  1364 ;;  sign            1    7[COMMON] unsigned char 
+  1365 ;;  counter         1    6[COMMON] unsigned char 
+  1366 ;; Return value:  Size  Location     Type
+  1367 ;;                  2    2[COMMON] int 
+  1368 ;; Registers used:
+  1369 ;;		wreg, status,2, status,0
+  1370 ;; Tracked objects:
+  1371 ;;		On entry : 0/0
+  1372 ;;		On exit  : 0/0
+  1373 ;;		Unchanged: 0/0
+  1374 ;; Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+  1375 ;;      Params:         4       0       0       0       0
+  1376 ;;      Locals:         4       0       0       0       0
+  1377 ;;      Temps:          0       0       0       0       0
+  1378 ;;      Totals:         8       0       0       0       0
+  1379 ;;Total ram usage:        8 bytes
+  1380 ;; Hardware stack levels used: 1
+  1381 ;; Hardware stack levels required when called: 1
+  1382 ;; This function calls:
+  1383 ;;		Nothing
+  1384 ;; This function is called by:
+  1385 ;;		_main
+  1386 ;; This function uses a non-reentrant model
+  1387 ;;
+  1388                           
+  1389     00DF                     ___awdiv:	
+  1390                           ;psect for function ___awdiv
+  1391                           
+  1392     00DF                     l836:	
+  1393                           ;incstack = 0
+  1394                           ; Regs used in ___awdiv: [wreg+status,2+status,0]
+  1395                           
+  1396     00DF  01F7               	clrf	___awdiv@sign
+  1397     00E0                     l838:
+  1398     00E0  1FF3               	btfss	___awdiv@divisor+1,7
+  1399     00E1  28E3               	goto	u351
+  1400     00E2  28E4               	goto	u350
+  1401     00E3                     u351:
+  1402     00E3  28EB               	goto	l844
+  1403     00E4                     u350:
+  1404     00E4                     l840:
+  1405     00E4  09F2               	comf	___awdiv@divisor,f
+  1406     00E5  09F3               	comf	___awdiv@divisor+1,f
+  1407     00E6  0AF2               	incf	___awdiv@divisor,f
+  1408     00E7  1903               	skipnz
+  1409     00E8  0AF3               	incf	___awdiv@divisor+1,f
+  1410     00E9                     l842:
+  1411     00E9  3001               	movlw	1
+  1412     00EA  00F7               	movwf	___awdiv@sign
+  1413     00EB                     l844:
+  1414     00EB  1FF5               	btfss	___awdiv@dividend+1,7
+  1415     00EC  28EE               	goto	u361
+  1416     00ED  28EF               	goto	u360
+  1417     00EE                     u361:
+  1418     00EE  28F6               	goto	l850
+  1419     00EF                     u360:
+  1420     00EF                     l846:
+  1421     00EF  09F4               	comf	___awdiv@dividend,f
+  1422     00F0  09F5               	comf	___awdiv@dividend+1,f
+  1423     00F1  0AF4               	incf	___awdiv@dividend,f
+  1424     00F2  1903               	skipnz
+  1425     00F3  0AF5               	incf	___awdiv@dividend+1,f
+  1426     00F4                     l848:
+  1427     00F4  3001               	movlw	1
+  1428     00F5  06F7               	xorwf	___awdiv@sign,f
+  1429     00F6                     l850:
+  1430     00F6  01F8               	clrf	___awdiv@quotient
+  1431     00F7  01F9               	clrf	___awdiv@quotient+1
+  1432     00F8                     l852:
+  1433     00F8  0872               	movf	___awdiv@divisor,w
+  1434     00F9  0473               	iorwf	___awdiv@divisor+1,w
+  1435     00FA  1903               	btfsc	3,2
+  1436     00FB  28FD               	goto	u371
+  1437     00FC  28FE               	goto	u370
+  1438     00FD                     u371:
+  1439     00FD  2933               	goto	l872
+  1440     00FE                     u370:
+  1441     00FE                     l854:
+  1442     00FE  3001               	movlw	1
+  1443     00FF  00F6               	movwf	___awdiv@counter
+  1444     0100  290A               	goto	l860
+  1445     0101                     l856:
+  1446     0101  3001               	movlw	1
+  1447     0102                     u385:
+  1448     0102  1003               	clrc
+  1449     0103  0DF2               	rlf	___awdiv@divisor,f
+  1450     0104  0DF3               	rlf	___awdiv@divisor+1,f
+  1451     0105  3EFF               	addlw	-1
+  1452     0106  1D03               	skipz
+  1453     0107  2902               	goto	u385
+  1454     0108                     l858:
+  1455     0108  3001               	movlw	1
+  1456     0109  07F6               	addwf	___awdiv@counter,f
+  1457     010A                     l860:
+  1458     010A  1FF3               	btfss	___awdiv@divisor+1,7
+  1459     010B  290D               	goto	u391
+  1460     010C  290E               	goto	u390
+  1461     010D                     u391:
+  1462     010D  2901               	goto	l856
+  1463     010E                     u390:
+  1464     010E                     l862:
+  1465     010E  3001               	movlw	1
+  1466     010F                     u405:
+  1467     010F  1003               	clrc
+  1468     0110  0DF8               	rlf	___awdiv@quotient,f
+  1469     0111  0DF9               	rlf	___awdiv@quotient+1,f
+  1470     0112  3EFF               	addlw	-1
+  1471     0113  1D03               	skipz
+  1472     0114  290F               	goto	u405
+  1473     0115  0873               	movf	___awdiv@divisor+1,w
+  1474     0116  0275               	subwf	___awdiv@dividend+1,w
+  1475     0117  1D03               	skipz
+  1476     0118  291B               	goto	u415
+  1477     0119  0872               	movf	___awdiv@divisor,w
+  1478     011A  0274               	subwf	___awdiv@dividend,w
+  1479     011B                     u415:
+  1480     011B  1C03               	skipc
+  1481     011C  291E               	goto	u411
+  1482     011D  291F               	goto	u410
+  1483     011E                     u411:
+  1484     011E  2926               	goto	l868
+  1485     011F                     u410:
+  1486     011F                     l864:
+  1487     011F  0872               	movf	___awdiv@divisor,w
+  1488     0120  02F4               	subwf	___awdiv@dividend,f
+  1489     0121  0873               	movf	___awdiv@divisor+1,w
+  1490     0122  1C03               	skipc
+  1491     0123  03F5               	decf	___awdiv@dividend+1,f
+  1492     0124  02F5               	subwf	___awdiv@dividend+1,f
+  1493     0125                     l866:
+  1494     0125  1478               	bsf	___awdiv@quotient,0
+  1495     0126                     l868:
+  1496     0126  3001               	movlw	1
+  1497     0127                     u425:
+  1498     0127  1003               	clrc
+  1499     0128  0CF3               	rrf	___awdiv@divisor+1,f
+  1500     0129  0CF2               	rrf	___awdiv@divisor,f
+  1501     012A  3EFF               	addlw	-1
+  1502     012B  1D03               	skipz
+  1503     012C  2927               	goto	u425
+  1504     012D                     l870:
+  1505     012D  3001               	movlw	1
+  1506     012E  02F6               	subwf	___awdiv@counter,f
+  1507     012F  1D03               	btfss	3,2
+  1508     0130  2932               	goto	u431
+  1509     0131  2933               	goto	u430
+  1510     0132                     u431:
+  1511     0132  290E               	goto	l862
+  1512     0133                     u430:
+  1513     0133                     l872:
+  1514     0133  0877               	movf	___awdiv@sign,w
+  1515     0134  1903               	btfsc	3,2
+  1516     0135  2937               	goto	u441
+  1517     0136  2938               	goto	u440
+  1518     0137                     u441:
+  1519     0137  293D               	goto	l876
+  1520     0138                     u440:
+  1521     0138                     l874:
+  1522     0138  09F8               	comf	___awdiv@quotient,f
+  1523     0139  09F9               	comf	___awdiv@quotient+1,f
+  1524     013A  0AF8               	incf	___awdiv@quotient,f
+  1525     013B  1903               	skipnz
+  1526     013C  0AF9               	incf	___awdiv@quotient+1,f
+  1527     013D                     l876:
+  1528     013D  0879               	movf	___awdiv@quotient+1,w
+  1529     013E  00F3               	movwf	?___awdiv+1
+  1530     013F  0878               	movf	___awdiv@quotient,w
+  1531     0140  00F2               	movwf	?___awdiv
+  1532     0141                     l333:
+  1533     0141  0008               	return
+  1534     0142                     __end_of___awdiv:
+  1535                           
+  1536                           	psect	text7
+  1537     01F0                     __ptext7:	
+  1538 ;; *************** function _isr *****************
+  1539 ;; Defined at:
+  1540 ;;		line 7 in file "isr.c"
+  1541 ;; Parameters:    Size  Location     Type
+  1542 ;;		None
+  1543 ;; Auto vars:     Size  Location     Type
+  1544 ;;		None
+  1545 ;; Return value:  Size  Location     Type
+  1546 ;;                  1    wreg      void 
+  1547 ;; Registers used:
+  1548 ;;		wreg, status,2, status,0
+  1549 ;; Tracked objects:
+  1550 ;;		On entry : 0/0
+  1551 ;;		On exit  : 0/0
+  1552 ;;		Unchanged: 0/0
+  1553 ;; Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+  1554 ;;      Params:         0       0       0       0       0
+  1555 ;;      Locals:         0       0       0       0       0
+  1556 ;;      Temps:          2       0       0       0       0
+  1557 ;;      Totals:         2       0       0       0       0
+  1558 ;;Total ram usage:        2 bytes
+  1559 ;; Hardware stack levels used: 1
+  1560 ;; This function calls:
+  1561 ;;		Nothing
+  1562 ;; This function is called by:
+  1563 ;;		Interrupt level 1
+  1564 ;; This function uses a non-reentrant model
+  1565 ;;
+  1566                           
+  1567     01F0                     _isr:	
+  1568                           ;psect for function _isr
+  1569                           
+  1570     01F0                     i1l946:
+  1571                           
+  1572                           ;isr.c: 9:     if(TMR0IF)
+  1573     01F0  1D0B               	btfss	11,2	;volatile
+  1574     01F1  29F3               	goto	u58_21
+  1575     01F2  29F4               	goto	u58_20
+  1576     01F3                     u58_21:
+  1577     01F3  2A1C               	goto	i1l94
+  1578     01F4                     u58_20:
+  1579     01F4                     i1l948:
+  1580                           
+  1581                           ;isr.c: 10:     {;isr.c: 11:         static unsigned int count =0;;isr.c: 12:         TM
+      +                          R0 = TMR0+6+2;
+  1582     01F4  1283               	bcf	3,5	;RP0=0, select bank0
+  1583     01F5  1303               	bcf	3,6	;RP1=0, select bank0
+  1584     01F6  0801               	movf	1,w	;volatile
+  1585     01F7  3E08               	addlw	8
+  1586     01F8  0081               	movwf	1	;volatile
+  1587     01F9                     i1l950:
+  1588                           
+  1589                           ;isr.c: 13:          count++;
+  1590     01F9  3001               	movlw	1
+  1591     01FA  07AA               	addwf	isr@count,f
+  1592     01FB  1803               	skipnc
+  1593     01FC  0AAB               	incf	isr@count+1,f
+  1594     01FD  3000               	movlw	0
+  1595     01FE  07AB               	addwf	isr@count+1,f
+  1596     01FF                     i1l952:
+  1597                           
+  1598                           ;isr.c: 14:         if(count == 10000){
+  1599     01FF  3010               	movlw	16
+  1600     0200  062A               	xorwf	isr@count,w
+  1601     0201  3027               	movlw	39
+  1602     0202  1903               	skipnz
+  1603     0203  062B               	xorwf	isr@count+1,w
+  1604     0204  1D03               	btfss	3,2
+  1605     0205  2A07               	goto	u59_21
+  1606     0206  2A08               	goto	u59_20
+  1607     0207                     u59_21:
+  1608     0207  2A0A               	goto	i1l92
+  1609     0208                     u59_20:
+  1610     0208                     i1l954:
+  1611                           
+  1612                           ;isr.c: 15:             flag^=1;
+  1613     0208  3001               	movlw	1
+  1614     0209  06AC               	xorwf	_flag,f
+  1615     020A                     i1l92:	
+  1616                           ;isr.c: 16:         }
+  1617                           
+  1618                           
+  1619                           ;isr.c: 17:         if(count == 20000){
+  1620     020A  3020               	movlw	32
+  1621     020B  062A               	xorwf	isr@count,w
+  1622     020C  304E               	movlw	78
+  1623     020D  1903               	skipnz
+  1624     020E  062B               	xorwf	isr@count+1,w
+  1625     020F  1D03               	btfss	3,2
+  1626     0210  2A12               	goto	u60_21
+  1627     0211  2A13               	goto	u60_20
+  1628     0212                     u60_21:
+  1629     0212  2A1B               	goto	i1l964
+  1630     0213                     u60_20:
+  1631     0213                     i1l956:
+  1632                           
+  1633                           ;isr.c: 18:             RB1 =!RB1;
+  1634     0213  3002               	movlw	2
+  1635     0214  0686               	xorwf	6,f
+  1636     0215                     i1l958:
+  1637                           
+  1638                           ;isr.c: 19:             sec++;
+  1639     0215  3001               	movlw	1
+  1640     0216  07AD               	addwf	_sec,f
+  1641     0217                     i1l960:
+  1642                           
+  1643                           ;isr.c: 20:             flag ^= 1;
+  1644     0217  3001               	movlw	1
+  1645     0218  06AC               	xorwf	_flag,f
+  1646     0219                     i1l962:
+  1647                           
+  1648                           ;isr.c: 21:             count = 0;
+  1649     0219  01AA               	clrf	isr@count
+  1650     021A  01AB               	clrf	isr@count+1
+  1651     021B                     i1l964:
+  1652                           
+  1653                           ;isr.c: 23:         TMR0IF = 0;
+  1654     021B  110B               	bcf	11,2	;volatile
+  1655     021C                     i1l94:
+  1656     021C  0871               	movf	??_isr+1,w
+  1657     021D  008A               	movwf	10
+  1658     021E  0E70               	swapf	??_isr,w
+  1659     021F  0083               	movwf	3
+  1660     0220  0EFE               	swapf	btemp,f
+  1661     0221  0E7E               	swapf	btemp,w
+  1662     0222  0009               	retfie
+  1663     0223                     __end_of_isr:
+  1664     0002                     ___latbits      equ	2
+  1665     007E                     btemp           set	126	;btemp
+  1666     007E                     btemp0          set	126
+  1667     007F                     btemp1          set	127
+  1668     007E                     wtemp0          set	126
+  1669     007F                     wtemp0a         set	127
+  1670     007F                     ttemp0a         set	127
+  1671     0080                     ltemp0a         set	128
+  1672                           
+  1673                           	psect	intentry
+  1674     0004                     __pintentry:	
+  1675                           ;incstack = 0
+  1676                           ; Regs used in _isr: [wreg+status,2+status,0]
+  1677                           
+  1678     0004                     interrupt_function:
+  1679     007E                     saved_w         set	btemp
+  1680     0004  00FE               	movwf	btemp
+  1681     0005  0E03               	swapf	3,w
+  1682     0006  00F0               	movwf	??_isr
+  1683     0007  080A               	movf	10,w
+  1684     0008  00F1               	movwf	??_isr+1
+  1685     0009  120A  118A  29F0   	ljmp	_isr
+  1686                           
+  1687                           	psect	config
+  1688                           
+  1689                           ;Config register CONFIG @ 0x2007
+  1690                           ;	Oscillator Selection bits
+  1691                           ;	FOSC = 0x3, unprogrammed default
+  1692                           ;	Watchdog Timer Enable bit
+  1693                           ;	WDTE = OFF, WDT disabled
+  1694                           ;	Power-up Timer Enable bit
+  1695                           ;	PWRTE = 0x1, unprogrammed default
+  1696                           ;	Brown-out Reset Enable bit
+  1697                           ;	BOREN = 0x1, unprogrammed default
+  1698                           ;	Low-Voltage (Single-Supply) In-Circuit Serial Programming Enable bit
+  1699                           ;	LVP = 0x1, unprogrammed default
+  1700                           ;	Data EEPROM Memory Code Protection bit
+  1701                           ;	CPD = 0x1, unprogrammed default
+  1702                           ;	Flash Program Memory Write Enable bits
+  1703                           ;	WRT = 0x3, unprogrammed default
+  1704                           ;	In-Circuit Debugger Mode bit
+  1705                           ;	DEBUG = 0x1, unprogrammed default
+  1706                           ;	Flash Program Memory Code Protection bit
+  1707                           ;	CP = 0x1, unprogrammed default
+  1708     2007                     	org	8199
+  1709     2007  3FFB               	dw	16379
+
+Data Sizes:
+    Strings     0
+    Constant    0
+    Data        11
+    BSS         9
+    Persistent  0
+    Stack       0
+
+Auto Spaces:
+    Space          Size  Autos    Used
+    COMMON           14     10      12
+    BANK0            80      7      25
+    BANK1            80      0       0
+    BANK3            96      0       0
+    BANK2            96      0       0
+
+Pointer List with Targets:
+
+    display@data	PTR unsigned char  size(1) Largest target is 4
+		 -> ssd(BANK0[4]), 
+
+
+Critical Paths under _main in COMMON
+
+    _main->___awdiv
+
+Critical Paths under _isr in COMMON
+
+    None.
+
+Critical Paths under _main in BANK0
+
+    _main->_display
+
+Critical Paths under _isr in BANK0
+
+    None.
+
+Critical Paths under _main in BANK1
+
+    None.
+
+Critical Paths under _isr in BANK1
+
+    None.
+
+Critical Paths under _main in BANK3
+
+    None.
+
+Critical Paths under _isr in BANK3
+
+    None.
+
+Critical Paths under _main in BANK2
+
+    None.
+
+Critical Paths under _isr in BANK2
+
+    None.
+
+Call Graph Tables:
+
+ ---------------------------------------------------------------------------------
+ (Depth) Function   	        Calls       Base Space   Used Autos Params    Refs
+ ---------------------------------------------------------------------------------
+ (0) _main                                                 2     2      0     804
+                                              5 BANK0      2     2      0
+                            ___awdiv
+                            ___awmod
+                            _display
+                        _init_config
+                           _init_ssd
+ ---------------------------------------------------------------------------------
+ (1) _init_ssd                                             0     0      0       0
+ ---------------------------------------------------------------------------------
+ (1) _init_config                                          0     0      0       0
+                        _init_timer0
+ ---------------------------------------------------------------------------------
+ (2) _init_timer0                                          0     0      0       0
+ ---------------------------------------------------------------------------------
+ (1) _display                                             10     9      1     198
+                                              2 COMMON     5     4      1
+                                              0 BANK0      5     5      0
+ ---------------------------------------------------------------------------------
+ (1) ___awmod                                              6     2      4     302
+                                              2 COMMON     6     2      4
+ ---------------------------------------------------------------------------------
+ (1) ___awdiv                                              8     4      4     304
+                                              2 COMMON     8     4      4
+ ---------------------------------------------------------------------------------
+ Estimated maximum stack depth 2
+ ---------------------------------------------------------------------------------
+ (Depth) Function   	        Calls       Base Space   Used Autos Params    Refs
+ ---------------------------------------------------------------------------------
+ (3) _isr                                                  2     2      0       0
+                                              0 COMMON     2     2      0
+ ---------------------------------------------------------------------------------
+ Estimated maximum stack depth 3
+ ---------------------------------------------------------------------------------
+
+ Call Graph Graphs:
+
+ _main (ROOT)
+   ___awdiv
+   ___awmod
+   _display
+   _init_config
+     _init_timer0
+   _init_ssd
+
+ _isr (ROOT)
+
+Address spaces:
+Name               Size   Autos  Total    Usage
+BANK3               96      0       0      0.0%
+BITBANK3            96      0       0      0.0%
+BANK2               96      0       0      0.0%
+BITBANK2            96      0       0      0.0%
+BANK1               80      0       0      0.0%
+BITBANK1            80      0       0      0.0%
+BANK0               80      7      25     31.2%
+BITBANK0            80      0       0      0.0%
+COMMON              14     10      12     85.7%
+BITCOMMON           14      0       0      0.0%
+DATA                 0      0      34      0.0%
+STACK                0      0       0      0.0%
+
+
+Microchip Technology PIC Macro Assembler V3.10 build 20250813170317 
+Symbol Table                                                                                   Wed Jul 22 10:07:39 2026
+
+                      pc 0002                       l11 0244                       l19 0198  
+                     l48 0252                       l74 025F                       l58 00A4  
+           ___awdiv@sign 0077                       _hr 007B                       fsr 0004  
+                    l333 0141                      l346 01EF                      l802 0253  
+                    l900 01C0                      l804 0236                      l902 01C4  
+                    l910 01E1                      l830 024B                      l806 023C  
+                    l840 00E4                      l912 01E6                      l904 01CE  
+                    l832 0250                      l808 0240                      l850 00F6  
+                    l842 00E9                      l914 01EB                      l906 01D4  
+                    l834 0251                      l860 010A                      l852 00F8  
+                    l844 00EB                      l836 00DF                      l908 01DB  
+                    l828 0245                      l870 012D                      l862 010E  
+                    l854 00FE                      l846 00EF                      l838 00E0  
+                    l864 011F                      l856 0101                      l872 0133  
+                    l848 00F4                      l880 0199                      l874 0138  
+                    l866 0125                      l858 0108                      l890 01A9  
+                    l882 019A                      l876 013D                      l868 0126  
+                    l892 01AE                      l884 019E                      l980 018E  
+                    l972 0145                      l894 01B4                      l886 01A3  
+                    l982 0192                      l974 0152                      l966 0142  
+                    l990 0042                      l896 01B7                      l888 01A5  
+                    l976 015A                      l992 0044                      l984 0030  
+                    l898 01BE                      l978 0162                      l994 0045  
+                    l986 0035                      _GIE 005F                      l996 004B  
+                    l988 003A                      l998 004D                      _RB1 0031  
+                    u410 011F                      u411 011E                      u500 01CE  
+                    u405 010F                      u501 01CD                      u430 0133  
+                    u350 00E4                      u431 0132                      u415 011B  
+                    u351 00E3                      u440 0138                      u360 00EF  
+                    u520 01E1                      u441 0137                      u425 0127  
+                    u361 00EE                      u521 01E0                      u505 01CA  
+                    u370 00FE                      u530 01E6                      u450 019E  
+                    u371 00FD                      u531 01E5                      u515 01D5  
+                    u451 019D                      u460 01A9                      u620 0180  
+                    u461 01A8                      u390 010E                      u470 01B4  
+                    u630 018E                      u614 014B                      u391 010D  
+                    u471 01B3                      u631 018D                      u615 0149  
+                    u640 0198                      u385 0102                      u641 0197  
+                    u625 0173                      u490 01C4                      u626 0174  
+                    u650 0042                      u491 01C3                      u627 0179  
+                    u651 0041                      u628 017A                      u660 004B  
+                    u485 01B8                      u629 017F                      u661 004A  
+                    u670 0054                      u671 0053                      _PSA 040B  
+                    u680 0072                      u681 0071                      _min 007A  
+                    _sec 002D                      _isr 01F0                      _ssd 002E  
+                    fsr0 0004                      indf 0000             ___awmod@sign 0077  
+                   l1000 004E                     l1010 008C                     l1002 0054  
+                   l1004 0055                     l1006 006D                     l1008 0072  
+                   ?_isr 0070                     _T0CS 040D                     _PEIE 005E  
+                   i1l92 020A                     i1l94 021C                     _TMR0 0001  
+            display@data 0072              display@wait 0032                     _flag 002C  
+                   _main 0030                     btemp 007E                     start 000C  
+                  ??_isr 0070                    ?_main 0070          __end_of___awdiv 0142  
+        __end_of___awmod 01F0          ___awdiv@divisor 0072             ?_init_config 0070  
+                  i1l950 01F9                    i1l960 0217                    i1l952 01FF  
+                  i1l962 0219                    i1l954 0208                    i1l946 01F0  
+                  i1l956 0213                    i1l964 021B                    i1l948 01F4  
+                  i1l958 0215          ___awdiv@counter 0076                    _PORTA 0005  
+                  _PORTD 0008                    u60_20 0213                    u60_21 0212  
+                  _TRISA 0085                    _TRISD 0088                    u58_20 01F4  
+                  u58_21 01F3                    u59_20 0208                    u59_21 0207  
+           ?_init_timer0 0070             display@digit 0036          __end_of_display 0199  
+                  _digit 0020                    btemp0 007E                    btemp1 007F  
+                  pclath 000A                    status 0003                    wtemp0 007E  
+        __initialization 000F             __end_of_main 00DF                   ??_main 0037  
+       ___awdiv@dividend 0074                   _TMR0IE 005D                   _TMR0IF 005A  
+                 _TRISB1 0431                ??___awdiv 0076                ??___awmod 0076  
+       __end_of_init_ssd 0245         ___awdiv@quotient 0078          ___awmod@divisor 0072  
+        ___awmod@counter 0076                ??_display 0073             __pdataCOMMON 007B  
+                 ltemp0a 0080                   saved_w 007E                   ttemp0a 007F  
+                 wtemp0a 007F  __end_of__initialization 002C           __pcstackCOMMON 0070  
+           __pidataBANK0 0260               __pbssBANK0 002A               __pmaintext 0030  
+             __pintentry 0004                ?_init_ssd 0070                  ___awdiv 00DF  
+                ___awmod 0199                  __ptext1 0236                  __ptext2 0245  
+                __ptext3 0253                  __ptext4 0142                  __ptext5 0199  
+                __ptext6 00DF                  __ptext7 01F0                  _display 0142  
+       ___awmod@dividend 0074     end_of_initialization 002C               ??_init_ssd 0072  
+          __pidataCOMMON 026A      start_initialization 000F              __end_of_isr 0223  
+             init_fetch0 0223              __pdataBANK0 0020            ??_init_config 0072  
+          ??_init_timer0 0072              __pbssCOMMON 007A                ___latbits 0002  
+          __pcstackBANK0 0032                 ?___awdiv 0072                 ?___awmod 0072  
+               ?_display 0072      __end_of_init_config 0253      __end_of_init_timer0 0260  
+      interrupt_function 0004              _init_config 0245              _init_timer0 0253  
+               _init_ssd 0236                 isr@count 002A                 init_ram0 0227  
+               intlevel1 0000  
