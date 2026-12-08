@@ -1,0 +1,128 @@
+[p GLOBOPT AUTOSTATIC IEEE_DBL IEEE_FLT PIC14 PICREGULAR PICMID ]
+[d version 1.1 ]
+[d edition pro ]
+[d chip 16F877A ]
+[d frameptr 0 ]
+"3 C:\Users\DELL\OneDrive\Desktop\mc\A8-LEDDimmerUsingPotentiometer.X\adc.c
+[v _init_adc init_adc `(v  1 e 1 0 ]
+"12
+[v _read_adc read_adc `(us  1 e 2 0 ]
+"43 C:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\fltol.c
+[v ___fltol __fltol `(l  1 e 4 0 ]
+"10 C:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcadd.c
+[v ___fladd __fladd `(d  1 e 4 0 ]
+"8 C:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcdiv.c
+[v ___fldiv __fldiv `(d  1 e 4 0 ]
+"4 C:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\Umul8_16.c
+[v __Umul8_16 _Umul8_16 `(ui  1 e 2 0 ]
+"10 C:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\xxtofl.c
+[v ___xxtofl __xxtofl `(d  1 e 4 0 ]
+"6 C:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\pic\__eeprom.c
+[v ___eecpymem __eecpymem `(v  1 e 1 0 ]
+"39
+[v ___memcpyee __memcpyee `(v  1 e 1 0 ]
+"13 C:\Users\DELL\OneDrive\Desktop\mc\A8-LEDDimmerUsingPotentiometer.X\main.c
+[v _glow_led glow_led `(v  1 e 1 0 ]
+"44
+[v _init_config init_config `(v  1 s 1 init_config ]
+"51
+[v _main main `(v  1 e 1 0 ]
+"340 C:/Program Files (x86)/Microchip/MPLABX/v5.35/packs/Microchip/PIC16Fxxx_DFP/1.2.33/xc8\pic\include\proc/pic16f877a.h
+[v _PORTD PORTD `VEuc  1 e 1 @8 ]
+"1152
+[v _ADRESH ADRESH `VEuc  1 e 1 @30 ]
+"1499
+[v _TRISD TRISD `VEuc  1 e 1 @136 ]
+"2222
+[v _ADRESL ADRESL `VEuc  1 e 1 @158 ]
+"2395
+[v _ADFM ADFM `VEb  1 e 0 @1279 ]
+"2404
+[v _ADON ADON `VEb  1 e 0 @248 ]
+"2572
+[v _GO GO `VEb  1 e 0 @250 ]
+"2749
+[v _RD0 RD0 `VEb  1 e 0 @64 ]
+"3070
+[v _nDONE nDONE `VEb  1 e 0 @250 ]
+"51 C:\Users\DELL\OneDrive\Desktop\mc\A8-LEDDimmerUsingPotentiometer.X\main.c
+[v _main main `(v  1 e 1 0 ]
+{
+"52
+[v main@adc_reg_val adc_reg_val `us  1 a 2 38 ]
+"61
+} 0
+"12 C:\Users\DELL\OneDrive\Desktop\mc\A8-LEDDimmerUsingPotentiometer.X\adc.c
+[v _read_adc read_adc `(us  1 e 2 0 ]
+{
+"14
+[v read_adc@adc_reg_val adc_reg_val `ui  1 a 2 2 ]
+"25
+} 0
+"44 C:\Users\DELL\OneDrive\Desktop\mc\A8-LEDDimmerUsingPotentiometer.X\main.c
+[v _init_config init_config `(v  1 s 1 init_config ]
+{
+"49
+} 0
+"3 C:\Users\DELL\OneDrive\Desktop\mc\A8-LEDDimmerUsingPotentiometer.X\adc.c
+[v _init_adc init_adc `(v  1 e 1 0 ]
+{
+"10
+} 0
+"13 C:\Users\DELL\OneDrive\Desktop\mc\A8-LEDDimmerUsingPotentiometer.X\main.c
+[v _glow_led glow_led `(v  1 e 1 0 ]
+{
+[v glow_led@adc_reg_val adc_reg_val `us  1 p 2 36 ]
+"15
+[v glow_led@duty_cycle duty_cycle `uc  1 s 1 duty_cycle ]
+"16
+[v glow_led@wait wait `ui  1 s 2 wait ]
+"17
+[v glow_led@loop_counter loop_counter `uc  1 s 1 loop_counter ]
+"42
+} 0
+"10 C:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\xxtofl.c
+[v ___xxtofl __xxtofl `(d  1 e 4 0 ]
+{
+[v ___xxtofl@sign sign `uc  1 p 1 wreg ]
+"13
+[v ___xxtofl@arg arg `ul  1 a 4 10 ]
+"12
+[v ___xxtofl@exp exp `uc  1 a 1 9 ]
+"10
+[v ___xxtofl@sign sign `uc  1 p 1 wreg ]
+[v ___xxtofl@val val `l  1 p 4 0 ]
+"15
+[v ___xxtofl@sign sign `uc  1 p 1 8 ]
+"44
+} 1
+"43 C:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\fltol.c
+[v ___fltol __fltol `(l  1 e 4 0 ]
+{
+"45
+[v ___fltol@exp1 exp1 `uc  1 a 1 35 ]
+[v ___fltol@sign1 sign1 `uc  1 a 1 34 ]
+"43
+[v ___fltol@f1 f1 `d  1 p 4 26 ]
+"70
+} 0
+"8 C:\Program Files\Microchip\xc8\v3.10\pic\sources\c99\common\sprcdiv.c
+[v ___fldiv __fldiv `(d  1 e 4 0 ]
+{
+"21
+[v ___fldiv@grs grs `ul  1 a 4 20 ]
+"22
+[v ___fldiv@rem rem `ul  1 a 4 13 ]
+"20
+[v ___fldiv@new_exp new_exp `s  1 a 2 18 ]
+"19
+[v ___fldiv@aexp aexp `uc  1 a 1 25 ]
+"18
+[v ___fldiv@bexp bexp `uc  1 a 1 24 ]
+"16
+[v ___fldiv@sign sign `uc  1 a 1 17 ]
+"8
+[v ___fldiv@a a `d  1 p 4 0 ]
+[v ___fldiv@b b `d  1 p 4 4 ]
+"185
+} 0
